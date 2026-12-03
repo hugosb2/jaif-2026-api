@@ -1,6 +1,5 @@
 import { MODALITIES, cardSoft, cardStrong, inputClass } from "../../data/constants";
 import { request } from "../../lib/api";
-import { CampusStatusBadge } from "../CampusStatusBadge";
 import { Field } from "../Field";
 import { LoaderCircle, Medal, Plus, RefreshCw, Save, Trash2, Trophy } from "lucide-react";
 import React from "react";
@@ -241,7 +240,6 @@ export function ResultsPanel({
                           <td className="px-4 py-2.5">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="text-[11.5px] font-bold text-jungle">{h.name}</span>
-                              <CampusStatusBadge status={h.status} />
                             </div>
                           </td>
                           <td className="px-3 py-2.5">
