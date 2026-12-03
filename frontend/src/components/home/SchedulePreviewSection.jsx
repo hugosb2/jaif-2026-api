@@ -16,7 +16,7 @@ export function SchedulePreviewSection() {
             <p>
               Os Jogos Acadêmicos do IF Baiano reúnem estudantes dos cursos superiores e
               subsequentes dos campi do Instituto. Em 2026, a segunda edição acontece no Campus
-              Itapetinga, nos dias 9, 10 e 11 de novembro.
+              Itapetinga, nos dias 9, 10 e 11 de dezembro.
             </p>
             <p>
               O evento nasceu para ampliar os espaços de convivência, fortalecer a integração entre
@@ -24,7 +24,7 @@ export function SchedulePreviewSection() {
             </p>
           </div>
           <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
-            {["Dezoito campi do Instituto", "Sete modalidades", "Oito provas previstas", "Três dias de disputa"].map((d, __i) => {
+            {["Doze campi do Instituto", "Oito modalidades", "Dez provas previstas", "Três dias de disputa"].map((d, __i) => {
             return <li key={__i} className="flex items-center gap-2.5 text-[13px] font-semibold text-jungle">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-red" />
                   {d}
@@ -56,7 +56,7 @@ export function SchedulePreviewSection() {
             <dl className="space-y-3 text-[12px]">
               <div className="flex items-center justify-between gap-4">
                 <dt className="text-stone">Período</dt>
-                <dd className="font-bold text-jungle">9, 10 e 11 de novembro</dd>
+                <dd className="font-bold text-jungle">9, 10 e 11 de dezembro</dd>
               </div>
               <div className="flex items-center justify-between gap-4">
                 <dt className="text-stone">Edição</dt>
@@ -64,7 +64,7 @@ export function SchedulePreviewSection() {
               </div>
               <div className="flex items-center justify-between gap-4">
                 <dt className="text-stone">Campi participantes</dt>
-                <dd className="font-bold text-jungle">18</dd>
+                <dd className="font-bold text-jungle">12</dd>
               </div>
               <div className="flex items-center justify-between gap-4">
                 <dt className="text-stone">Provas previstas</dt>

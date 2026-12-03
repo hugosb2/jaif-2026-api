@@ -22,7 +22,7 @@ import { ApiError, asyncHandler, ensureValid, integerField, oneOf, parseId, read
 
 export const adminRouter = Router();
 
-const DAYS = ["09/11", "10/11", "11/11"];
+const DAYS = ["09/12", "10/12", "11/12"];
 const MATCH_STATUS = ["scheduled", "live", "finished", "cancelled"];
 const CAMPUS_STATUS = ["pending", "confirmed", "inactive"];
 

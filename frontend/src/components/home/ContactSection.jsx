@@ -13,7 +13,7 @@ export function ContactSection({
             Entenda cada modalidade
           </h2>
           <p className="mt-3 max-w-md text-[13.5px] leading-relaxed text-[#ffdfcc]">
-            Sete modalidades e oito provas previstas, entre esportes coletivos e individuais, no
+            Oito modalidades e dez provas previstas, entre esportes coletivos e individuais, no
             Campus Itapetinga e em arenas da cidade.
           </p>
           <button type="button" onClick={() => {

@@ -43,7 +43,7 @@ const schedule0 = await call("GET", "/api/public/schedule", undefined, { auth: f
 check("público: schedule", schedule0.status === 200 && Array.isArray(schedule0.data.matches), schedule0);
 
 const campuses0 = await call("GET", "/api/public/campuses", undefined, { auth: false });
-check("público: 18 campi", campuses0.status === 200 && campuses0.data.campuses.length >= 1, campuses0);
+check("público: 12 campi", campuses0.status === 200 && campuses0.data.campuses.length >= 1, campuses0);
 
 const results0 = await call("GET", "/api/public/results", undefined, { auth: false });
 check("público: results", results0.status === 200 && Array.isArray(results0.data.standings) && Array.isArray(results0.data.podiums), results0);
@@ -62,7 +62,7 @@ const campusId = createdCampus.data?.campus?.id;
 check("campus duplicado: 409", (await call("POST", "/api/admin/campuses", { name: "Campus Teste", status: "pending" })).status === 409);
 
 const matchBody = {
-  day: "09/11",
+  day: "09/12",
   time: "08:30",
   sport: "Futsal",
   phase: "Grupo A",

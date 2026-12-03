@@ -40,7 +40,7 @@ export function SiteFooter({
           <ul className="mt-4 space-y-2.5 text-[12px] text-foam/75">
             <li className="flex items-center gap-2">
               <CalendarDays size={13} className="text-gold" />
-              9, 10 e 11 de novembro de 2026
+              9, 10 e 11 de dezembro de 2026
             </li>
             <li className="flex items-center gap-2">
               <MapPin size={13} className="text-gold" />
@@ -48,7 +48,7 @@ export function SiteFooter({
             </li>
             <li className="flex items-center gap-2">
               <Trophy size={13} className="text-gold" />
-              2ª edição · 18 campi
+              2ª edição · 12 campi
             </li>
             <li className="pt-1">
               <a href={OFFICIAL_SITE.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-bold text-white underline decoration-gold/60 decoration-2 underline-offset-4 hover:text-gold">

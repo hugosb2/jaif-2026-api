@@ -11,7 +11,7 @@ return (
 <ScheduleHeading
 eyebrow="Modalidades"
 title="Entenda cada modalidade"
-description="Sete modalidades e oito provas previstas, entre esportes coletivos e individuais, no Campus Itapetinga e em arenas da cidade."
+description="Oito modalidades e dez provas previstas, entre esportes coletivos e individuais, no Campus Itapetinga e em arenas da cidade."
 />
 <section className="bricks py-12 sm:py-14">
 <div className="container-if grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
@@ -68,7 +68,7 @@ Campus Itapetinga
 <h2 className="section-title mt-2">Todas as modalidades</h2>
 </div>
 <span className="rounded-[4px] border border-sage bg-white px-3 py-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.1em] text-jungle">
-7 modalidades · 8 provas
+8 modalidades · 10 provas
 </span>
 </div>
 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

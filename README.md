@@ -1,7 +1,8 @@
 # JAIF 2026 · Central dos Jogos
 
-Site e painel administrativo dos Jogos Acadêmicos do IF Baiano — edição 2026, no Campus Itapetinga (9, 10 e 11 de novembro).
+Site e painel administrativo dos Jogos Acadêmicos do IF Baiano — edição 2026, no Campus Itapetinga (9, 10 e 11 de dezembro).
 O projeto tem duas partes: um SPA em React/Vite com a área pública e o painel, e uma API em Express que guarda os dados em um arquivo JSON.
+O conteúdo segue o Regulamento do JAIF 2026: jogos em **9, 10 e 11 de dezembro**, **8 modalidades e 10 provas**, com **12 campi participantes**.
 
 > **Nota sobre a recuperação deste projeto**
 >
@@ -15,7 +16,7 @@ O projeto tem duas partes: um SPA em React/Vite com a área pública e o painel,
 
 - **Frontend:** React 18, Vite 5, lucide-react e CSS compilado (Tailwind) do site publicado.
 - **Backend:** Node.js 20+, Express 4, armazenamento em JSON (arquivo local ou Vercel Blob) e sessões por cookie assinado.
-- **Conteúdo:** em português (pt-BR), dados de 18 campi do IF Baiano.
+- **Conteúdo:** em português (pt-BR), dados de 12 campi participantes do IF Baiano.
 
 ## Estrutura
 
@@ -134,7 +135,7 @@ Formato de partida:
 ```json
 {
   "id": 1,
-  "day": "09/11",
+  "day": "09/12",
   "time": "08:00",
   "sport": "Futsal",
   "phase": "Grupo A",
@@ -189,7 +190,7 @@ O Blob é *last-write-wins*: com vários administradores editando ao mesmo tempo
 
 ## Dados e persistência
 
-- Na primeira execução, `backend/data/db.json` é criado com os 18 campi do IF Baiano (todos como “A confirmar”, sem medalhas).
+- Na primeira execução, `backend/data/db.json` é criado com os 12 campi participantes do IF Baiano (todos como “A confirmar”, sem medalhas).
 - Não há partidas nem pódios no seed: eles são cadastrados pelo painel.
 - A gravação é atômica (arquivo temporário + rename), mas o armazenamento em arquivo é adequado a uma edição pequena — não é um banco concorrente.
 - Em produção na Vercel, os dados ficam no Vercel Blob e as sessões são cookies assinados; no modo local, os dados ficam em arquivo e a sessão em memória.
@@ -200,3 +201,4 @@ O Blob é *last-write-wins*: com vários administradores editando ao mesmo tempo
 - O CSS é o arquivo compilado do site publicado (mais as regras do painel que faltavam no build atual). Alterações de estilo devem ser feitas por CSS adicional, não por classes Tailwind novas, a menos que você reintroduza o Tailwind no build.
 - O backend foi reescrito a partir do contrato observado no frontend; detalhes internos do servidor original (por exemplo, banco usado por ele) são desconhecidos.
 - O teste de fumaça cobre a API. O frontend não tem testes automatizados; a validação foi visual e funcional (login, painel, cadastro de partidas, delegações e páginas públicas).
+- A foto usada no card de Basquete 3x3 é de [Unsplash](https://unsplash.com/photos/1546519638-68e109498ffc) (licença livre para uso). As demais imagens vieram do build publicado.

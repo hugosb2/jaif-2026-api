@@ -6,7 +6,7 @@ import { ScheduleHeading } from "./ScheduleHeading";
 import { ArrowUpRight, CalendarDays, Clock, LoaderCircle } from "lucide-react";
 import React, { Fragment } from "react";
 export function ScheduleSection() {
-  const [d, v] = React.useState("09/11"),
+  const [d, v] = React.useState("09/12"),
     [f, R] = React.useState(null),
     [I, T] = React.useState(!0);
   React.useEffect(() => {
@@ -16,9 +16,9 @@ export function ScheduleSection() {
         return;
       }
       const L = {
-        "09/11": [],
-        "10/11": [],
-        "11/11": []
+        "09/12": [],
+        "10/12": [],
+        "11/12": []
       };
       for (const _ of z.matches) L[_.day] && L[_.day].push(_);
       R(L);
@@ -39,7 +39,7 @@ export function ScheduleSection() {
       return M.length > 0;
     }));
   return <Fragment>
-      <ScheduleHeading eyebrow="Programação" title="Partidas e agenda" description={F ? "Confira dias, horários, confrontos e locais das partidas da edição de 2026, no Campus Itapetinga." : "A programação oficial da edição de 2026 será divulgada em breve. Os jogos acontecem nos dias 9, 10 e 11 de novembro, no Campus Itapetinga."} />
+      <ScheduleHeading eyebrow="Programação" title="Partidas e agenda" description={F ? "Confira dias, horários, confrontos e locais das partidas da edição de 2026, no Campus Itapetinga." : "A programação oficial da edição de 2026 será divulgada em breve. Os jogos acontecem nos dias 9, 10 e 11 de dezembro, no Campus Itapetinga."} />
       <div className="bg-wash py-12 sm:py-14">
         <div className="container-if">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -106,19 +106,19 @@ export function ScheduleSection() {
                     <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-field">
                       Abertura
                     </p>
-                    <p className="mt-1 text-[13px] font-bold text-jungle">9 de novembro</p>
+                    <p className="mt-1 text-[13px] font-bold text-jungle">9 de dezembro</p>
                   </div>
                   <div className="bg-[#f7fff6] p-5">
                     <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-field">
                       Disputas
                     </p>
-                    <p className="mt-1 text-[13px] font-bold text-jungle">10 de novembro</p>
+                    <p className="mt-1 text-[13px] font-bold text-jungle">10 de dezembro</p>
                   </div>
                   <div className="bg-[#f7fff6] p-5">
                     <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-field">
                       Finais
                     </p>
-                    <p className="mt-1 text-[13px] font-bold text-jungle">11 de novembro</p>
+                    <p className="mt-1 text-[13px] font-bold text-jungle">11 de dezembro</p>
                   </div>
                 </div>
               </div> : <div className="mt-6 space-y-3">

@@ -9,19 +9,13 @@ const SEED_CAMPUSES = [
   "Catu",
   "Governador Mangabeira",
   "Guanambi",
-  "Itaberaba",
   "Itapetinga",
-  "Remanso",
-  "Ribeira do Pombal",
-  "Ruy Barbosa",
   "Santa Inês",
-  "Santo Estêvão",
   "Senhor do Bonfim",
   "Serrinha",
   "Teixeira de Freitas",
   "Uruçuca",
   "Valença",
-  "Xique-Xique",
 ];
 
 const BLOB_TOKEN = (process.env.BLOB_READ_WRITE_TOKEN || "").trim();
@@ -219,7 +213,7 @@ export function setStanding(id, values) {
 }
 
 export function listMatches() {
-  const dayOrder = { "09/11": 0, "10/11": 1, "11/11": 2 };
+  const dayOrder = { "09/12": 0, "10/12": 1, "11/12": 2 };
   return db()
     .matches.slice()
     .sort((a, b) => {

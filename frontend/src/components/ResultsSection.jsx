@@ -205,14 +205,14 @@ export function ResultsSection({
                   </h2>
                   <p className="mt-2 max-w-md text-[13px] leading-relaxed text-foam/80">
                     O quadro de medalhas, os pódios por modalidade e a classificação geral serão
-                    publicados após as disputas de 9, 10 e 11 de novembro, no Campus Itapetinga.
+                    publicados após as disputas de 9, 10 e 11 de dezembro, no Campus Itapetinga.
                   </p>
                   <a href={OFFICIAL_SITE.source} target="_blank" rel="noreferrer" className="btn-gold mt-6">
                     Portal do IF Baiano
                     <ArrowUpRight size={14} />
                   </a>
                   <div className="relative mt-8 grid grid-cols-3 gap-3 border-t border-white/10 pt-5">
-                    {[["09 nov", "Abertura"], ["10 nov", "Disputas"], ["11 nov", "Finais"]].map(([z, L], __i) => {
+                    {[["09 dez", "Abertura"], ["10 dez", "Disputas"], ["11 dez", "Finais"]].map(([z, L], __i) => {
                   return <div key={__i}>
                           <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-gold">
                             {z}

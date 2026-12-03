@@ -7,26 +7,26 @@ export const STATS = [
     label: "dias de jogos",
   },
   {
-    value: "7",
+    value: "8",
     label: "modalidades",
   },
   {
-    value: "8",
+    value: "10",
     label: "provas previstas",
   },
   {
-    value: "18",
-    label: "campi do Instituto",
+    value: "12",
+    label: "campi participantes",
   },
 ];
 export const HIGHLIGHTS = [
   {
     title: "Esporte",
-    text: "Futsal, futvôlei, baleado, vôlei de praia, vôlei de quadra, xadrez e dominó.",
+    text: "Futsal, futevôlei, baleado, vôlei de areia, vôlei de quadra, basquete 3x3, xadrez e dominó.",
   },
   {
     title: "Integração",
-    text: "Dezoito campi reunidos em três dias de convivência entre estudantes de toda a Bahia.",
+    text: "Doze campi reunidos em três dias de convivência entre estudantes de toda a Bahia.",
   },
   {
     title: "Protagonismo",
@@ -45,34 +45,16 @@ export const MODALITIES = [
     venue: "Local a definir",
     image: "/modalidades/futsal.webp",
     description:
-      "Disputado em quadra, em dois tempos, com cinco jogadores de cada lado. Em 2026, o futsal terá provas masculina e feminina.",
-  },
-  {
-    name: "Futvôlei",
-    gender: "Masculino",
-    type: "Coletiva",
-    venue: "Local a definir",
-    image: "/modalidades/futvolei.webp",
-    description:
-      "Variante do vôlei jogada com os pés e a cabeça, em quadra com rede. Prova masculina nesta edição.",
+      "Dois tempos de 15 minutos, com cinco jogadores em quadra e até nove atletas por delegação. Provas masculina e feminina; semifinais e finais empatadas vão para os pênaltis.",
   },
   {
     name: "Baleado",
-    gender: "Feminino",
+    gender: "Misto",
     type: "Coletiva",
     venue: "Local a definir",
     image: "/modalidades/baleado.webp",
     description:
-      "Jogo de equipe em que os pontos acontecem ao acertar a bola nos adversários. Prova feminina nesta edição.",
-  },
-  {
-    name: "Vôlei de Praia",
-    gender: "Masculino",
-    type: "Coletiva",
-    venue: "Local a definir",
-    image: "/modalidades/volei-praia.webp",
-    description:
-      "Duplas em quadra de areia, disputadas em melhor de três sets. Prova masculina nesta edição.",
+      "Jogo de equipe em três sets de 10 minutos, com 10 titulares em quadra — cinco do gênero masculino e cinco do feminino — e até dois reservas. Prova mista nesta edição.",
   },
   {
     name: "Vôlei de Quadra",
@@ -81,7 +63,43 @@ export const MODALITIES = [
     venue: "Local a definir",
     image: "/modalidades/volei-quadra.webp",
     description:
-      "Seis jogadores por equipe e sets de 25 pontos, em quadra coberta. Prova mista nesta edição.",
+      "Seis jogadores por equipe, em melhor de três sets (25, 25 e 15 pontos). Prova mista nesta edição, com até 11 atletas por delegação.",
+  },
+  {
+    name: "Basquete 3x3",
+    gender: "Masculino",
+    type: "Coletiva",
+    venue: "Local a definir",
+    image: "/modalidades/basquete-3x3.webp",
+    description:
+      "Disputado em meia quadra, com três atletas em quadra e até quatro inscritos por delegação. A partida dura 10 minutos corridos ou termina ao alcançar 21 pontos. Prova masculina.",
+  },
+  {
+    name: "Vôlei de Areia",
+    gender: "Masculino e Feminino",
+    type: "Dupla",
+    venue: "Local a definir",
+    image: "/modalidades/volei-praia.webp",
+    description:
+      "Duplas em quadra de areia, em melhor de três sets (21 e 15 pontos). Provas masculina e feminina, com até três atletas por delegação.",
+  },
+  {
+    name: "Futevôlei",
+    gender: "Masculino",
+    type: "Dupla",
+    venue: "Local a definir",
+    image: "/modalidades/futvolei.webp",
+    description:
+      "Duplas em quadra de areia, com dois titulares e até um reserva. Partidas em melhor de três sets (18 e 15 pontos). Prova masculina.",
+  },
+  {
+    name: "Dominó",
+    gender: "Misto",
+    type: "Dupla",
+    venue: "Local a definir",
+    image: "/modalidades/domino.webp",
+    description:
+      "Disputa em duplas, em sistema de eliminatória, com melhor de três rodadas de 15 minutos. Prova mista nesta edição.",
   },
   {
     name: "Xadrez",
@@ -90,16 +108,7 @@ export const MODALITIES = [
     venue: "Local a definir",
     image: "/modalidades/xadrez.webp",
     description:
-      "Partidas individuais com tempo controlado. Os confrontos serão definidos por sorteio no local da competição.",
-  },
-  {
-    name: "Dominó",
-    gender: "Misto",
-    type: "Individual",
-    venue: "Local a definir",
-    image: "/modalidades/domino.webp",
-    description:
-      "Disputa individual em duplas de adversários, com peças sorteadas a cada rodada. Prova mista nesta edição.",
+      "Partidas individuais na modalidade convencional, seguindo as regras oficiais da FIDE. Prova mista nesta edição.",
   },
 ];
 export const VENUES = [
@@ -108,15 +117,15 @@ export const VENUES = [
     note: "Sede da edição 2026",
   },
   {
-    name: "9 de novembro",
+    name: "9 de dezembro",
     note: "Abertura e primeiras disputas",
   },
   {
-    name: "10 de novembro",
+    name: "10 de dezembro",
     note: "Rodada completa de disputas",
   },
   {
-    name: "11 de novembro",
+    name: "11 de dezembro",
     note: "Finais e premiação",
   },
   {
@@ -124,16 +133,16 @@ export const VENUES = [
     note: "Locais a divulgar",
   },
 ];
-export const DAYS = ["09/11", "10/11", "11/11"];
+export const DAYS = ["09/12", "10/12", "11/12"];
 export const DAY_LABELS = {
-  "09/11": "9 de novembro",
-  "10/11": "10 de novembro",
-  "11/11": "11 de novembro",
+  "09/12": "9 de dezembro",
+  "10/12": "10 de dezembro",
+  "11/12": "11 de dezembro",
 };
 export const INITIAL_MATCHES = {
-  "09/11": [],
-  "10/11": [],
-  "11/11": [],
+  "09/12": [],
+  "10/12": [],
+  "11/12": [],
 };
 export const CAMPUS_NAMES = [
   "Alagoinhas",
@@ -141,20 +150,15 @@ export const CAMPUS_NAMES = [
   "Catu",
   "Governador Mangabeira",
   "Guanambi",
-  "Itaberaba",
   "Itapetinga",
-  "Remanso",
-  "Ribeira do Pombal",
-  "Ruy Barbosa",
   "Santa Inês",
-  "Santo Estêvão",
   "Senhor do Bonfim",
   "Serrinha",
   "Teixeira de Freitas",
   "Uruçuca",
-  "Valença",
-  "Xique-Xique",
+  "Valença"
 ];
+
 export const MATCH_STATUS = {
   scheduled: {
     label: "Agendada",

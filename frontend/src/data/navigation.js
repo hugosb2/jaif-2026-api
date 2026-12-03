@@ -44,7 +44,7 @@ export const SCHEDULE_DAY_TABS = [
   {
     tab: "modalidades",
     title: "Modalidades",
-    hint: "Sete disputas em cena",
+    hint: "Oito modalidades em cena",
   },
 ];
 export const ADMIN_TABS = [
@@ -97,18 +97,18 @@ export const ADMIN_PAGE_META = {
 };
 export const SCHEDULE_DAYS = [
   {
-    id: "09/11",
-    label: "Seg · 09/11",
-    long: "Segunda-feira, 9 de novembro de 2026",
+    id: "09/12",
+    label: "Qua · 09/12",
+    long: "Quarta-feira, 9 de dezembro de 2026",
   },
   {
-    id: "10/11",
-    label: "Ter · 10/11",
-    long: "Terça-feira, 10 de novembro de 2026",
+    id: "10/12",
+    label: "Qui · 10/12",
+    long: "Quinta-feira, 10 de dezembro de 2026",
   },
   {
-    id: "11/11",
-    label: "Qua · 11/11",
-    long: "Quarta-feira, 11 de novembro de 2026",
+    id: "11/12",
+    label: "Sex · 11/12",
+    long: "Sexta-feira, 11 de dezembro de 2026",
   },
 ];

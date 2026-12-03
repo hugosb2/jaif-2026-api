@@ -35,7 +35,7 @@ export function RulesSection({ onChange: d }) {
                 <p className="text-[9px] font-extrabold uppercase tracking-[0.14em] text-field">
                   Período dos jogos
                 </p>
-                <p className="mt-0.5 text-[12px] text-[#40543f]">9, 10 e 11 de novembro de 2026</p>
+                <p className="mt-0.5 text-[12px] text-[#40543f]">9, 10 e 11 de dezembro de 2026</p>
               </div>
             </div>
             <button
