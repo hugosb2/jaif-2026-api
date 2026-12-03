@@ -30,7 +30,7 @@ function seed() {
     campuses: SEED_CAMPUSES.map((name, index) => ({
       id: index + 1,
       name,
-      status: "pending",
+      status: "confirmed",
       standing: EMPTY_STANDING(),
       createdAt: timestamp,
       updatedAt: timestamp,

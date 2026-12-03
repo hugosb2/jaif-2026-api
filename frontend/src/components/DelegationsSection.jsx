@@ -36,7 +36,7 @@ export function DelegationsSection({
     }).length,
     E = R.length > 0 && T === 0;
   return <Fragment>
-      <ScheduleHeading eyebrow="Delegações" title="Os campi nos jogos" description="Doze campi do IF Baiano podem participar da edição de 2026. A participação de cada delegação será confirmada pela organização dos jogos." />
+      <ScheduleHeading eyebrow="Delegações" title="Os campi nos jogos" description="Doze campi do IF Baiano participam da edição de 2026, com as 12 delegações confirmadas pela organização dos jogos." />
       <div className="bg-wash py-12 sm:py-14">
         <div className="container-if">
           <div className="flex flex-wrap items-end justify-between gap-3">

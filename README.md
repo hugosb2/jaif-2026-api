@@ -190,7 +190,7 @@ O Blob é *last-write-wins*: com vários administradores editando ao mesmo tempo
 
 ## Dados e persistência
 
-- Na primeira execução, `backend/data/db.json` é criado com os 12 campi participantes do IF Baiano (todos como “A confirmar”, sem medalhas).
+- Na primeira execução, `backend/data/db.json` é criado com os 12 campi participantes do IF Baiano (todos como “Confirmada”, sem medalhas).
 - Não há partidas nem pódios no seed: eles são cadastrados pelo painel.
 - A gravação é atômica (arquivo temporário + rename), mas o armazenamento em arquivo é adequado a uma edição pequena — não é um banco concorrente.
 - Em produção na Vercel, os dados ficam no Vercel Blob e as sessões são cookies assinados; no modo local, os dados ficam em arquivo e a sessão em memória.
