@@ -1,0 +1,17 @@
+{
+  "name": "jaif-2026-central-dos-jogos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Central dos Jogos JAIF 2026 (IF Baiano) — frontend React/Vite e API Express.",
+  "scripts": {
+    "setup": "npm --prefix frontend install && npm --prefix backend install",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "smoke": "node backend/scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

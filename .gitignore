@@ -1,0 +1,31 @@
+# Dependências
+node_modules/
+
+# Builds
+dist/
+
+# Variáveis de ambiente
+.env
+.env.local
+*.env
+!.env.example
+
+# Dados locais do backend (gerados a partir do seed)
+backend/data/
+backend/data-prodtest/
+
+# Logs e temporários
+*.log
+npm-debug.log*
+
+# Material de recuperação/análise (não faz parte do projeto)
+_recuperado/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Vercel
+.vercel/
