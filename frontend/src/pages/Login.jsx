@@ -52,7 +52,7 @@ export function LoginScreen() {
       <aside className="relative hidden overflow-hidden bg-[linear-gradient(150deg,#031f05_0%,#0a3b13_42%,#157522_100%)] p-10 text-white lg:flex lg:flex-col xl:p-14">
         <div aria-hidden="true" className="pointer-events-none absolute -right-28 top-16 h-[340px] w-[340px] rounded-full border-[38px] border-white/[0.04]" />
         <a href="/" className="relative inline-flex w-fit" aria-label="JAIF 2026 — página inicial">
-          <img src="/logo.png" alt="JAIF — Jogos Acadêmicos do IF Baiano" className="h-10 w-auto brightness-0 invert" />
+          <img src="/marca-jaif-2026.png" alt="JAIF 2026 — Jogos Acadêmicos do IF Baiano" className="h-16 w-auto drop-shadow-[0_10px_28px_rgba(0,0,0,0.35)]" />
         </a>
         <div className="relative my-auto max-w-md py-12">
           <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-gold">
@@ -83,7 +83,7 @@ export function LoginScreen() {
         <div className="relative mx-auto w-full max-w-[400px]">
           <div className="flex items-center justify-between gap-4">
             <a href="/" className="lg:hidden" aria-label="JAIF 2026 — página inicial">
-              <img src="/logo.png" alt="JAIF — Jogos Acadêmicos do IF Baiano" className="h-8 w-auto brightness-0" />
+              <img src="/marca-jaif-2026.png" alt="JAIF 2026 — Jogos Acadêmicos do IF Baiano" className="h-16 w-auto drop-shadow-[0_10px_28px_rgba(0,0,0,0.35)]" />
             </a>
             <a href="/" className="ml-auto inline-flex items-center gap-1.5 text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-stone transition-colors hover:text-jungle">
               <ArrowLeft size={13} />

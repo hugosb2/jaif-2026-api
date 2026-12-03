@@ -41,7 +41,7 @@ export function SiteHeader({
         <button type="button" onClick={() => {
         return E("visao");
       }} className="flex shrink-0 items-center gap-3 text-left" aria-label="JAIF 2026 — ir para o início">
-          <img src="/logo.png" alt="JAIF — Jogos Acadêmicos do IF Baiano" className="h-8 w-auto brightness-0 invert sm:h-9" />
+          <img src="/marca-jaif-2026.png" alt="JAIF 2026 — Jogos Acadêmicos do IF Baiano" className="h-10 w-auto sm:h-12" />
           <span className="hidden h-8 w-px bg-white/20 sm:block" />
           <span className="hidden text-[9px] font-bold uppercase leading-[1.35] tracking-[0.18em] text-foam/75 sm:block">
             Central

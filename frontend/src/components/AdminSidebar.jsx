@@ -8,7 +8,7 @@ export function AdminSidebar({
 }) {
   return <aside className="sticky top-0 hidden h-screen flex-col overflow-y-auto bg-ink px-5 py-6 text-white lg:flex">
       <a href="/" className="w-fit" aria-label="JAIF — ir para o site">
-        <img src="/logo.png" alt="JAIF — Jogos Acadêmicos do IF Baiano" className="h-9 w-auto brightness-0 invert" />
+        <img src="/marca-jaif-2026.png" alt="JAIF 2026 — Jogos Acadêmicos do IF Baiano" className="h-11 w-auto" />
       </a>
       <p className="mt-5 text-[8.5px] font-extrabold uppercase tracking-[0.2em] text-gold">
         Painel administrativo

@@ -7,7 +7,7 @@ export function SiteFooter({
   return <footer className="bg-ink text-foam">
       <div className="container-if grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.65fr_1fr]">
         <div>
-          <img src="/logo.png" alt="JAIF — Jogos Acadêmicos do IF Baiano" className="h-10 w-auto brightness-0 invert" />
+          <img src="/marca-jaif-2026.png" alt="JAIF 2026 — Jogos Acadêmicos do IF Baiano" className="h-12 w-auto" />
           <p className="mt-4 max-w-xs text-[12.5px] leading-relaxed text-foam/65">
             Central dos Jogos Acadêmicos do IF Baiano. Esporte, integração e protagonismo estudantil
             entre os campi do Instituto.

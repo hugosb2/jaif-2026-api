@@ -8,7 +8,7 @@ export function AdminMobileNav({
   return <div className="sticky top-0 z-40 bg-ink text-white lg:hidden">
       <div className="flex items-center justify-between px-5 py-3">
         <a href="/" aria-label="JAIF — ir para o site">
-          <img src="/logo.png" alt="JAIF — Jogos Acadêmicos do IF Baiano" className="h-8 w-auto brightness-0 invert" />
+          <img src="/marca-jaif-2026.png" alt="JAIF 2026 — Jogos Acadêmicos do IF Baiano" className="h-10 w-auto" />
         </a>
         <button type="button" onClick={f} className="inline-flex items-center gap-1.5 rounded-[3px] border border-white/15 px-2.5 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.08em] text-foam/70">
           <LogOut size={13} />
