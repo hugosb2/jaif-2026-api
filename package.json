@@ -4,7 +4,7 @@
   "private": true,
   "description": "Central dos Jogos JAIF 2026 (IF Baiano) — frontend React/Vite e API Express.",
   "scripts": {
-    "setup": "npm --prefix frontend install && npm --prefix backend install",
+    "setup": "npm install && npm --prefix frontend install && npm --prefix backend install",
     "dev:frontend": "npm --prefix frontend run dev",
     "dev:backend": "npm --prefix backend run dev",
     "build": "npm --prefix frontend run build",
@@ -13,5 +13,9 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "express": "^4.22.3"
   }
 }

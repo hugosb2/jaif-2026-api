@@ -8,7 +8,6 @@ const ATTEMPT_WINDOW_MS = 10 * 60 * 1000;
 
 const salt = crypto.randomBytes(16);
 const expectedHash = crypto.scryptSync(config.admin.password, salt, 64);
-const sessions = new Map();
 const attempts = new Map();
 
 export const admin = {
@@ -33,15 +32,23 @@ export function authenticate(email, password) {
   return admin;
 }
 
-export function createSession(adminUser) {
-  const token = crypto.randomBytes(32).toString("base64url");
-  sessions.set(token, { adminId: adminUser.id, expiresAt: Date.now() + config.sessionTtlMs });
-  return token;
+const sessionSecret = process.env.SESSION_SECRET
+  ? crypto.createHash("sha256").update(process.env.SESSION_SECRET).digest()
+  : crypto.createHash("sha256").update("jaif-session:" + config.admin.password).digest();
+
+function signSessionPayload(payload) {
+  return crypto.createHmac("sha256", sessionSecret).update(payload).digest("base64url");
 }
 
-export function destroySession(token) {
-  if (token) sessions.delete(token);
+export function createSession(adminUser) {
+  const payload = Buffer.from(
+    JSON.stringify({ sub: adminUser.id, exp: Date.now() + config.sessionTtlMs })
+  ).toString("base64url");
+  return payload + "." + signSessionPayload(payload);
 }
+
+// Sessões são stateless (cookie assinado), então não há estado para revogar no servidor.
+export function destroySession() {}
 
 export function parseCookies(header) {
   const cookies = {};
@@ -64,13 +71,20 @@ export function sessionToken(req) {
 export function currentAdmin(req) {
   const token = sessionToken(req);
   if (!token) return null;
-  const session = sessions.get(token);
-  if (!session) return null;
-  if (session.expiresAt <= Date.now()) {
-    sessions.delete(token);
+  const separator = token.lastIndexOf(".");
+  if (separator <= 0) return null;
+  const payload = token.slice(0, separator);
+  const given = Buffer.from(token.slice(separator + 1));
+  const wanted = Buffer.from(signSessionPayload(payload));
+  if (given.length !== wanted.length || !crypto.timingSafeEqual(given, wanted)) return null;
+  let data;
+  try {
+    data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+  } catch {
     return null;
   }
-  return session.adminId === admin.id ? admin : null;
+  if (!data || data.sub !== admin.id || typeof data.exp !== "number" || data.exp <= Date.now()) return null;
+  return admin;
 }
 
 export function requireAuth(req, res, next) {

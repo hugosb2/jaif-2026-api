@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { config } from "./config.js";
+import { head, put } from "@vercel/blob";
 
 const SEED_CAMPUSES = [
   "Alagoinhas",
@@ -22,6 +23,9 @@ const SEED_CAMPUSES = [
   "Valença",
   "Xique-Xique",
 ];
+
+const BLOB_TOKEN = (process.env.BLOB_READ_WRITE_TOKEN || "").trim();
+const BLOB_PATH = (process.env.BLOB_DATA_PATH || "jaif/db.json").trim();
 
 const EMPTY_STANDING = () => ({ gold: 0, silver: 0, bronze: 0 });
 const now = () => new Date().toISOString();
@@ -45,10 +49,48 @@ function seed() {
 let state = null;
 let writeChain = Promise.resolve();
 
+async function readFileState() {
+  const file = path.join(config.dataDir, "db.json");
+  try {
+    return JSON.parse(await fs.readFile(file, "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
+async function readBlobState() {
+  try {
+    const info = await head(BLOB_PATH, { token: BLOB_TOKEN });
+    const source = info.downloadUrl || info.url;
+    const response = await fetch(source + "?v=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error("Falha ao baixar os dados do Vercel Blob (" + response.status + ").");
+    }
+    return await response.json();
+  } catch (error) {
+    if (/does not exist|not found/i.test(String(error && error.message))) return null;
+    throw error;
+  }
+}
+
 async function persist() {
+  const json = JSON.stringify(state, null, 2);
+  if (BLOB_TOKEN) {
+    await put(BLOB_PATH, json, {
+      access: "public",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: "application/json",
+      cacheControlMaxAge: 0,
+      token: BLOB_TOKEN,
+    });
+    return;
+  }
+  await fs.mkdir(config.dataDir, { recursive: true });
   const file = path.join(config.dataDir, "db.json");
   const tmp = file + ".tmp";
-  await fs.writeFile(tmp, JSON.stringify(state, null, 2), "utf8");
+  await fs.writeFile(tmp, json, "utf8");
   await fs.rename(tmp, file);
 }
 
@@ -57,19 +99,19 @@ function queuePersist() {
   return writeChain;
 }
 
+export function flush() {
+  return writeChain;
+}
+
 export async function initDb() {
-  await fs.mkdir(config.dataDir, { recursive: true });
-  const file = path.join(config.dataDir, "db.json");
-  try {
-    const raw = await fs.readFile(file, "utf8");
-    const parsed = JSON.parse(raw);
+  const parsed = BLOB_TOKEN ? await readBlobState() : await readFileState();
+  if (parsed) {
     state = {
       campuses: Array.isArray(parsed.campuses) ? parsed.campuses : [],
       matches: Array.isArray(parsed.matches) ? parsed.matches : [],
       podiums: Array.isArray(parsed.podiums) ? parsed.podiums : [],
     };
-  } catch (error) {
-    if (error.code !== "ENOENT") throw error;
+  } else {
     state = seed();
     await persist();
   }
