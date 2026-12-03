@@ -14,7 +14,7 @@ O projeto tem duas partes: um SPA em React/Vite com a área pública e o painel,
 ## Stack
 
 - **Frontend:** React 18, Vite 5, lucide-react e CSS compilado (Tailwind) do site publicado.
-- **Backend:** Node.js 20+, Express 4, armazenamento em arquivo JSON, sessões em memória.
+- **Backend:** Node.js 20+, Express 4, armazenamento em JSON (arquivo local ou Vercel Blob) e sessões por cookie assinado.
 - **Conteúdo:** em português (pt-BR), dados de 18 campi do IF Baiano.
 
 ## Estrutura
@@ -32,7 +32,7 @@ jaif-2026/
 │   │   ├── main.jsx
 │   │   └── root.jsx          # roteamento por history API
 │   ├── index.html
-│   ├── vercel.json           # fallback de SPA para deploy estático
+│   ├── vercel.json           # fallback de SPA para deploy estático separado
 │   └── vite.config.js
 ├── backend/
 │   ├── data/                 # db.json gerado no primeiro start (ignorado no Git)
@@ -45,7 +45,10 @@ jaif-2026/
 │   │   ├── server.js         # app Express
 │   │   └── routes/           # rotas públicas, de autenticação e do painel
 │   └── package.json
+├── api/
+│ └── index.js # Vercel Function que expõe a API
 ├── package.json              # scripts de conveniência
+├── vercel.json # build e rewrites do SPA + API na Vercel
 └── README.md
 ```
 
@@ -159,16 +162,28 @@ O script faz login, cria/edita/exclui partida e campus, define pódio e confere 
 ## Build e deploy
 
 ```bash
-npm run build            # gera frontend/dist
-npm start                # em produção, a API também serve frontend/dist
+npm run build # gera frontend/dist
+npm start # localmente, com NODE_ENV=production a API também serve o SPA
 ```
 
-**Opção recomendada (mesmo domínio):** rode o backend com `NODE_ENV=production`; ele serve o SPA e a API em uma única origem, e o proxy/cookie funcionam sem configuração extra.
+### Produção na Vercel (API + padrão SPA)
 
-```powershell
-# PowerShell
-$env:NODE_ENV="production"; $env:ADMIN_PASSWORD="uma-senha-forte"; npm start
+O projeto raiz está pronto para a Vercel, com frontend estático e API no mesmo domínio:
+
+- `api/index.js` expõe o Express como Vercel Function; `vercel.json` manda todo `/api/*` para ela e o restante para o SPA.
+- O banco JSON é gravado no **Vercel Blob** (variável `BLOB_READ_WRITE_TOKEN`). Sem esse token, a API grava em `backend/data/db.json`.
+- As sessões são cookies assinados com `SESSION_SECRET` (ou com `ADMIN_PASSWORD` como fallback), então continuam válidas entre instâncias serverless.
+
+Deploy:
+
+```bash
+vercel link # uma vez, vinculando a pasta raiz ao projeto
+vercel --prod
 ```
+
+Antes de publicar, defina nas Environment Variables da Vercel: `ADMIN_EMAIL`, `ADMIN_PASSWORD` e `SESSION_SECRET`. O Blob store conectado ao projeto injeta `BLOB_READ_WRITE_TOKEN` automaticamente. O login padrão, sem variáveis, é `admin@jaifbaiano.edu.br` / `jaif2026`.
+
+O Blob é *last-write-wins*: com vários administradores editando ao mesmo tempo, a última gravação vence.
 
 **Frontend separado (Vercel/estático):** publique `frontend` (build `npm run build`, saída `dist`) e configure `VITE_API_BASE_URL` apontando para a API. Nesse caso, defina `CORS_ORIGIN` no backend para o domínio do site. Use HTTPS nos dois lados para o cookie `SameSite=None` funcionar em domínios diferentes.
 
@@ -177,7 +192,7 @@ $env:NODE_ENV="production"; $env:ADMIN_PASSWORD="uma-senha-forte"; npm start
 - Na primeira execução, `backend/data/db.json` é criado com os 18 campi do IF Baiano (todos como “A confirmar”, sem medalhas).
 - Não há partidas nem pódios no seed: eles são cadastrados pelo painel.
 - A gravação é atômica (arquivo temporário + rename), mas o armazenamento em arquivo é adequado a uma edição pequena — não é um banco concorrente.
-- As sessões ficam em memória: reiniciar o servidor desconecta todo mundo.
+- Em produção na Vercel, os dados ficam no Vercel Blob e as sessões são cookies assinados; no modo local, os dados ficam em arquivo e a sessão em memória.
 
 ## Limitações
 

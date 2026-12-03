@@ -56,7 +56,7 @@ export function createApp({ staticDir } = {}) {
     if (error instanceof ApiError) {
       return res.status(error.status).json({ error: error.message, details: error.details });
     }
-    if (error.type === "entity.parse.failed") {
+    if (error.type === "entity.parse.failed" || error.status === 400 || error.statusCode === 400) {
       return res.status(400).json({ error: "JSON inválido na requisição.", details: [] });
     }
     console.error("[api] erro inesperado:", error);
