@@ -1,0 +1,17 @@
+# Dependências
+node_modules/
+
+# Banco local (SQLite) e arquivos de ambiente
+data/*
+!data/.gitkeep
+.env
+
+# Logs e temporários
+*.log
+npm-debug.log*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
