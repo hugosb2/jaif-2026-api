@@ -68,10 +68,11 @@ check(
   users,
 );
 
-const createdCampus = await call("POST", "/api/admin/campuses", { name: "Campus Teste", status: "pending" });
+const campusName = "Campus Teste " + process.pid;
+const createdCampus = await call("POST", "/api/admin/campuses", { name: campusName, status: "pending" });
 check("campus criado", createdCampus.status === 201, createdCampus);
 const campusId = createdCampus.data?.campus?.id;
-check("campus duplicado: 409", (await call("POST", "/api/admin/campuses", { name: "Campus Teste", status: "pending" })).status === 409);
+check("campus duplicado: 409", (await call("POST", "/api/admin/campuses", { name: campusName, status: "pending" })).status === 409);
 
 const matchBody = {
   day: "09/12",
@@ -94,21 +95,52 @@ check("partida atualizada", patched.status === 200 && patched.data.match.scoreA 
 const publicSchedule = await call("GET", "/api/public/schedule", undefined, { auth: false });
 check("programação pública atualizada", publicSchedule.data.matches.some((m) => m.id === matchId), publicSchedule.data.matches.length);
 
-const standing = await call("PUT", "/api/admin/standings/" + campusId, { gold: 1, silver: 0, bronze: 2 });
-check("quadro atualizado", standing.status === 200 && standing.data.standing.gold === 1, standing);
-const publicResults = await call("GET", "/api/public/results", undefined, { auth: false });
-check("classificação pública", publicResults.data.standings.some((row) => row.campusId === campusId && row.total === 3), publicResults.data.standings);
+// Pódio e quadro de medalhas saem do placar: uma prova só tem pódio depois que
+// a final é registrada, e os nomes das equipes são salvos sobre ele.
+const podiumTeams = ["Guanambi", "Itapetinga"];
+const officialCampuses = (await call("GET", "/api/public/campuses", undefined, { auth: false })).data.campuses;
+const campusByTeam = new Map(
+  podiumTeams.map((name) => [name, officialCampuses.find((item) => item.name === name)?.id]),
+);
+const zapped = "Zap " + Date.now();
 
-const podium = await call("POST", "/api/admin/podiums", { modality: "Futsal", position: 1, campusId, members: ["Aluno Teste", "Aluna Teste"] });
-check("pódio criado", podium.status === 201 && podium.data.podium.campus === "Campus Teste" && Array.isArray(podium.data.podium.members) && podium.data.podium.members.length === 2, podium);
-const podiumAgain = await call("POST", "/api/admin/podiums", { modality: "Futsal", position: 1, campusId: 1, members: ["Aluno Dois"] });
+const finalMatch = await call("POST", "/api/admin/matches", {
+  ...matchBody,
+  sport: zapped,
+  phase: "Final",
+  teamA: podiumTeams[0],
+  teamB: podiumTeams[1],
+  status: "scheduled",
+});
+const finalId = finalMatch.data?.match?.id;
+check("final agendada", finalMatch.status === 201, finalMatch);
+check("equipe antes do pódio: 400", (await call("POST", "/api/admin/podiums", { modality: zapped, campusId: campusByTeam.get(podiumTeams[0]), members: ["Aluno Teste"] })).status === 400);
+
+const finalScore = await call("PATCH", "/api/admin/matches/" + finalId, { status: "finished", scoreA: 2, scoreB: 1 });
+check("final com placar", finalScore.status === 200, finalScore);
+const publicResults = await call("GET", "/api/public/results", undefined, { auth: false });
+const podiumGroup = publicResults.data.podiums.find((item) => item.label === zapped);
+check("pódio do placar", podiumGroup && podiumGroup.source === "placar" && podiumGroup.places[0]?.campus === podiumTeams[0] && podiumGroup.places[1]?.campus === podiumTeams[1], podiumGroup);
+const championBefore = publicResults.data.standings.find((row) => row.campus === podiumTeams[0]);
+const podiumGold = publicResults.data.podiums.filter((item) => item.places[0]?.campus === podiumTeams[0]).length;
+check("medalhas do pódio", championBefore && championBefore.gold === podiumGold, { championBefore, podiumGold });
+
+const podium = await call("POST", "/api/admin/podiums", { modality: zapped, campusId: campusByTeam.get(podiumTeams[1]), members: ["Aluno Teste", "Aluna Teste"] });
+check("equipe do vice salva", podium.status === 201 && podium.data.podium.campusId === campusByTeam.get(podiumTeams[1]), podium);
 const publicPodiums = await call("GET", "/api/public/results", undefined, { auth: false });
-const futsalGroup = publicPodiums.data.podiums.find((item) => item.modality === "Futsal");
-check("pódio público agrupado", futsalGroup && Array.isArray(futsalGroup.places) && futsalGroup.places.some((item) => item.campusId === 1 && item.position === 1 && item.members.length === 1 && item.members[0] === "Aluno Dois"), futsalGroup);
-check("pódio substituído", podiumAgain.status === 201 && podiumAgain.data.podium.campusId === 1 && podiumAgain.data.podium.members[0] === "Aluno Dois", podiumAgain);
+const namedGroup = publicPodiums.data.podiums.find((item) => item.label === zapped);
+check("equipe publicada", namedGroup && namedGroup.places.some((place) => place.campus === podiumTeams[1] && place.members.length === 2 && place.members[0] === "Aluno Teste"), namedGroup);
+const podiumAgain = await call("POST", "/api/admin/podiums", { modality: zapped, campusId: campusByTeam.get(podiumTeams[1]), members: ["Aluno Dois"] });
+check("equipe substituída", podiumAgain.status === 200 && podiumAgain.data.podium.members === "Aluno Dois", podiumAgain);
+check("equipe de campus fora do pódio: 400", (await call("POST", "/api/admin/podiums", { modality: zapped, campusId, members: ["Aluno Teste"] })).status === 400);
+check("quadro não editável à mão: 409", (await call("PUT", "/api/admin/standings/" + campusId, { gold: 1, silver: 0, bronze: 2 })).status === 409);
+
 const resultsAdmin = await call("GET", "/api/admin/results");
-check("admin: results", resultsAdmin.status === 200 && resultsAdmin.data.podiums.some((p) => p.modality === "Futsal"), resultsAdmin.data?.podiums);
-check("pódio removido", (await call("DELETE", "/api/admin/podiums/" + podiumAgain.data.podium.id)).status === 204);
+check("admin: results", resultsAdmin.status === 200 && resultsAdmin.data.podiums.some((item) => item.label === zapped && item.source === "placar"), resultsAdmin.data?.podiums?.map((item) => item.label));
+const detail = await call("GET", "/api/admin/standings/" + campusByTeam.get(podiumTeams[0]));
+check("detalhe da delegação", detail.status === 200 && detail.data.standing.gold >= 1 && detail.data.standing.medals.some((item) => item.modality === zapped), detail.data);
+check("equipe removida", (await call("DELETE", "/api/admin/podiums/" + podiumAgain.data.podium.id)).status === 204);
+check("final removida", (await call("DELETE", "/api/admin/matches/" + finalId)).status === 204);
 
 check("partida removida", (await call("DELETE", "/api/admin/matches/" + matchId)).status === 204);
 check("campus removido", (await call("DELETE", "/api/admin/campuses/" + campusId)).status === 204);

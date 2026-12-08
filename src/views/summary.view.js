@@ -5,8 +5,8 @@ export function summaryView({ matches, campuses, podiums, medals, recentMatches 
     summary: {
       matches,
       campuses,
-      medals: medals.gold + medals.silver + medals.bronze,
-      podiums,
+      medals: medals.reduce((total, row) => total + row.total, 0),
+      podiums: podiums.reduce((total, podium) => total + podium.places.length, 0),
     },
     recentMatches: recentMatches.map(recentMatchView),
   };
