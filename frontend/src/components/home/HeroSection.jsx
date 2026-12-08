@@ -90,11 +90,6 @@ export function HeroSection({ onChange: d }) {
                 alt="Atleta do IF Baiano disputando prova em pista de atletismo"
                 className="relative aspect-[4/5] w-full rounded-[24px] object-cover shadow-[0_40px_80px_-30px_rgba(3,31,5,0.9)]"
               />
-              <div className="absolute -left-4 bottom-8 rotate-[3deg] rounded-[5px] bg-gold px-4 py-2.5 shadow-[4px_4px_0_rgba(3,31,5,0.45)]">
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-gold-ink">
-                  Sede 2026
-                </p>
-              </div>
             </div>
           </div>
         </div>
