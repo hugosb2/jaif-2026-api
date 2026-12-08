@@ -10,8 +10,9 @@ dist/
 *.env
 !.env.example
 
-# Dados locais do backend (gerados a partir do seed)
-backend/data/
+# Dados locais do backend (SQLite, legado e testes)
+backend/data/*
+!backend/data/.gitkeep
 backend/data-prodtest/
 
 # Logs e temporários
@@ -26,7 +27,5 @@ _recuperado/
 Thumbs.db
 .idea/
 .vscode/
-
-# Vercel
-.vercel/
-.env.local
+.vercel
+.env*

@@ -1,0 +1,62 @@
+{
+  "tested_at": "2026-12-06T19:09:39.796Z",
+  "base_url": "https://jaifbaiano.vercel.app",
+  "per_worker_requests": 2,
+  "summary": [
+    {
+      "scenario": "API /api/public/results",
+      "highest_clean_concurrency": 200,
+      "highest_clean_p95_ms": 3507.1
+    }
+  ],
+  "results": [
+    {
+      "scenario": "API /api/public/results",
+      "concurrency": 125,
+      "requests": 250,
+      "elapsed_ms": 5628,
+      "rps": 44.4,
+      "ok_pct": 100,
+      "p50_ms": 1156.3,
+      "p95_ms": 3051.1,
+      "p99_ms": 3974.8,
+      "max_ms": 4192.8,
+      "statuses": {
+        "200": 250
+      },
+      "errors": []
+    },
+    {
+      "scenario": "API /api/public/results",
+      "concurrency": 150,
+      "requests": 300,
+      "elapsed_ms": 8545,
+      "rps": 35.1,
+      "ok_pct": 100,
+      "p50_ms": 1283,
+      "p95_ms": 3640.8,
+      "p99_ms": 6311,
+      "max_ms": 6775.3,
+      "statuses": {
+        "200": 300
+      },
+      "errors": []
+    },
+    {
+      "scenario": "API /api/public/results",
+      "concurrency": 200,
+      "requests": 400,
+      "elapsed_ms": 7034,
+      "rps": 56.9,
+      "ok_pct": 100,
+      "p50_ms": 1698.7,
+      "p95_ms": 3507.1,
+      "p99_ms": 4266.2,
+      "max_ms": 4825,
+      "statuses": {
+        "200": 400
+      },
+      "errors": []
+    }
+  ]
+}

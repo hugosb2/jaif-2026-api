@@ -1,8 +1,9 @@
 import { DAYS, DAY_LABELS, MODALITIES, cardStrong, inputClass } from "../../data/constants";
 import { request } from "../../lib/api";
+import { AdminBackLink } from "./AdminBackLink";
 import { Field } from "../Field";
 import { MatchStatusBadge } from "../MatchStatusBadge";
-import { CalendarDays, CircleAlert, LoaderCircle, MapPin, Pencil, Plus, RefreshCw, Save, Trash2, X } from "lucide-react";
+import { CalendarDays, CircleAlert, LoaderCircle, MapPin, Pencil, Plus, RefreshCw, Save, Trash2 } from "lucide-react";
 import React from "react";
 function createEmptyMatch() {
   return {
@@ -61,11 +62,7 @@ export function SchedulePanel({
   }
   function Me() {
     window.setTimeout(() => {
-      var h;
-      (h = document.getElementById("match-form")) == null || h.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }, 60);
   }
   function De(h) {
@@ -158,22 +155,21 @@ export function SchedulePanel({
   }
   const Qe = D.status === "live" || D.status === "finished";
   return <section>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      {L ? null : <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[11px] font-extrabold text-jungle">
-            {v.length}
-            {v.length === 1 ? "partida cadastrada" : "partidas cadastradas"}
+            {v.length} {v.length === 1 ? "partida cadastrada" : "partidas cadastradas"}
           </p>
           <p className="mt-0.5 text-[10.5px] text-stone">
-            Os jogos são exibidos por dia na página de programação.
+            Os jogos são exibidos por dia na programação. Os placares são atualizados em Resultados › Placares.
           </p>
         </div>
         {L ? null : <button type="button" onClick={Se} className="btn-red">
             <Plus size={14} />
             Nova partida
           </button>}
-      </div>
-      {L ? <form id="match-form" onSubmit={Ne} className={cardStrong + " mb-5 scroll-mt-24 overflow-hidden lg:scroll-mt-5"}>
+      </div>}
+      {L ? <><AdminBackLink onClick={H}>Voltar para a programação</AdminBackLink><form id="match-form" onSubmit={Ne} className={cardStrong + " mb-5 scroll-mt-24 overflow-hidden lg:scroll-mt-5"}>
           <div className="h-1.5 bg-red" />
           <div className="p-5 sm:p-6">
             <div className="flex items-start justify-between gap-3">
@@ -185,9 +181,6 @@ export function SchedulePanel({
                   {W ? "Editar partida" : "Nova partida"}
                 </h2>
               </div>
-              <button type="button" onClick={H} aria-label="Fechar formulário" className="flex h-8 w-8 items-center justify-center rounded-[3px] text-stone hover:bg-mint hover:text-jungle">
-                <X size={16} />
-              </button>
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Field label="Dia">
@@ -279,7 +272,8 @@ export function SchedulePanel({
           return <option key={__i} value={h.name} />;
         })}
           </datalist>
-        </form> : null}
+        </form></> : null}
+      {L ? null : <>
       {S ? <div className="mb-4 rounded-[5px] border-l-4 border-red bg-white p-4 shadow-soft">
           <p className="text-[11px] font-bold text-red">Não foi possível carregar a programação.</p>
           <p className="mt-1 text-[10.5px] text-stone">{S}</p>
@@ -345,11 +339,6 @@ export function SchedulePanel({
                               {y.venue}
                             </p>
                           </div>
-                          {(y.status === "live" || y.status === "finished") && y.scoreA !== null && y.scoreB !== null ? <div className="mt-3 sm:mt-0">
-                              <span className="inline-flex rounded-[3px] bg-ink px-2.5 py-1 text-[12px] font-extrabold text-white">
-                                {y.scoreA} – {y.scoreB}
-                              </span>
-                            </div> : null}
                           <div className="mt-3 flex gap-1 sm:mt-0">
                             <button type="button" onClick={() => {
                     return De(y);
@@ -368,5 +357,6 @@ export function SchedulePanel({
               </div>;
       })}
         </div>}
+      </>}
     </section>;
 }

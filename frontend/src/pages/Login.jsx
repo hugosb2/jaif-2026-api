@@ -30,7 +30,7 @@ export function LoginScreen() {
     W.preventDefault();
     const K = {},
       D = d.trim();
-    if (D ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(D) || (K.email = "Informe um e-mail válido.") : K.email = "Informe o e-mail de administrador.", f ? f.length < 6 && (K.password = "A senha deve ter pelo menos 6 caracteres.") : K.password = "Informe a senha.", S(K), M(""), !(Object.keys(K).length > 0)) {
+    if (D ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(D) || (K.email = "Informe um e-mail válido.") : K.email = "Informe o e-mail de acesso.", f || (K.password = "Informe a senha."), S(K), M(""), !(Object.keys(K).length > 0)) {
       L(!0);
       try {
         await request("/auth/login", {
@@ -105,7 +105,7 @@ export function LoginScreen() {
               </div>
             </div>
             <p className="mt-4 text-[12.5px] leading-relaxed text-stone">
-              Entre com o e-mail e a senha de administrador para gerenciar o conteúdo do site.
+              Entre com seu e-mail e senha para gerenciar o conteúdo do site.
             </p>
             <form className="mt-6 space-y-4" onSubmit={_} noValidate={!0}>
               <div>
@@ -174,7 +174,7 @@ export function LoginScreen() {
           </div>
           <p className="mt-5 flex items-center justify-center gap-1.5 text-center text-[9.5px] font-semibold uppercase tracking-[0.08em] text-stone">
             <Lock size={11} />
-            Acesso restrito a administradores autorizados
+            Acesso restrito à equipe autorizada
           </p>
         </div>
       </main>

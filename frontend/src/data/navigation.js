@@ -3,7 +3,9 @@ import {
   LayoutDashboard as LayoutDashboardIcon,
   Medal as MedalIcon,
   Sparkles as SparklesIcon,
+  ScrollText as ScrollTextIcon,
   Trophy as TrophyIcon,
+  UserCog as UserCogIcon,
   Users as UsersIcon,
 } from "lucide-react";
 export const SITE_TABS = [
@@ -14,6 +16,10 @@ export const SITE_TABS = [
   {
     id: "programacao",
     label: "Programação",
+  },
+  {
+    id: "mapa",
+    label: "Mapa",
   },
   {
     id: "resultados",
@@ -44,7 +50,7 @@ export const SCHEDULE_DAY_TABS = [
   {
     tab: "modalidades",
     title: "Modalidades",
-    hint: "Oito modalidades em cena",
+    hint: "Regras e formato de cada prova",
   },
 ];
 export const ADMIN_TABS = [
@@ -52,23 +58,43 @@ export const ADMIN_TABS = [
     id: "overview",
     label: "Visão geral",
     icon: LayoutDashboardIcon,
+    group: "primary",
   },
   {
     id: "schedule",
     label: "Programação",
     icon: CalendarDaysIcon,
+    group: "primary",
   },
   {
     id: "results",
     label: "Resultados",
     icon: TrophyIcon,
+    group: "primary",
   },
   {
     id: "delegations",
     label: "Delegações",
     icon: UsersIcon,
+    group: "more",
+  },
+  {
+    id: "users",
+    label: "Usuários",
+    icon: UserCogIcon,
+    group: "more",
+    adminOnly: true,
+  },
+  {
+    id: "logs",
+    label: "Logs",
+    icon: ScrollTextIcon,
+    group: "more",
+    adminOnly: true,
   },
 ];
+export const ADMIN_PRIMARY_TABS = ADMIN_TABS.filter((tab) => tab.group === "primary");
+export const ADMIN_MORE_TABS = ADMIN_TABS.filter((tab) => tab.group === "more");
 export const ADMIN_PAGE_META = {
   overview: {
     eyebrow: "Painel administrativo",
@@ -86,13 +112,25 @@ export const ADMIN_PAGE_META = {
     eyebrow: "Cadastro",
     title: "Resultados",
     description:
-      "Atualize o quadro de medalhas por campus e registre os pódios de cada modalidade.",
+      "Atualize o quadro de medalhas, registre os pódios e lance os placares das partidas.",
   },
   delegations: {
     eyebrow: "Cadastro",
     title: "Delegações",
     description:
       "Gerencie os campi participantes, a situação de cada delegação e os registros vinculados.",
+  },
+  users: {
+    eyebrow: "Administração",
+    title: "Usuários",
+    description:
+      "Cadastre as pessoas que podem atualizar os dados e defina quem tem acesso administrativo ao painel.",
+  },
+  logs: {
+    eyebrow: "Administração",
+    title: "Logs de atividade",
+    description:
+      "Acompanhe os acessos e as alterações feitas pelos usuários editores no painel.",
   },
 };
 export const SCHEDULE_DAYS = [

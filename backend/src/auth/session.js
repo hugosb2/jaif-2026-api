@@ -1,36 +1,11 @@
 import crypto from "node:crypto";
-import { config, isProduction } from "./config.js";
-import { ApiError } from "./http.js";
+import { config, isProduction } from "../config.js";
 
 const COOKIE_NAME = "jaif_session";
 const MAX_ATTEMPTS = 10;
 const ATTEMPT_WINDOW_MS = 10 * 60 * 1000;
 
-const salt = crypto.randomBytes(16);
-const expectedHash = crypto.scryptSync(config.admin.password, salt, 64);
 const attempts = new Map();
-
-export const admin = {
-  id: 1,
-  name: config.admin.name,
-  email: config.admin.email,
-};
-
-export function verifyPassword(candidate) {
-  if (typeof candidate !== "string" || candidate.length === 0) return false;
-  const digest = crypto.scryptSync(candidate, salt, 64);
-  return crypto.timingSafeEqual(digest, expectedHash);
-}
-
-export function authenticate(email, password) {
-  const normalized = String(email || "").trim().toLowerCase();
-  if (normalized !== admin.email) {
-    verifyPassword(String(password || ""));
-    return null;
-  }
-  if (!verifyPassword(String(password || ""))) return null;
-  return admin;
-}
 
 const sessionSecret = process.env.SESSION_SECRET
   ? crypto.createHash("sha256").update(process.env.SESSION_SECRET).digest()
@@ -40,15 +15,12 @@ function signSessionPayload(payload) {
   return crypto.createHmac("sha256", sessionSecret).update(payload).digest("base64url");
 }
 
-export function createSession(adminUser) {
+export function createSession(user) {
   const payload = Buffer.from(
-    JSON.stringify({ sub: adminUser.id, exp: Date.now() + config.sessionTtlMs })
+    JSON.stringify({ sub: user.id, exp: Date.now() + config.sessionTtlMs })
   ).toString("base64url");
   return payload + "." + signSessionPayload(payload);
 }
-
-// Sessões são stateless (cookie assinado), então não há estado para revogar no servidor.
-export function destroySession() {}
 
 export function parseCookies(header) {
   const cookies = {};
@@ -59,7 +31,11 @@ export function parseCookies(header) {
     const key = part.slice(0, index).trim();
     const value = part.slice(index + 1).trim();
     if (!key) continue;
-    cookies[key] = decodeURIComponent(value);
+    try {
+      cookies[key] = decodeURIComponent(value);
+    } catch {
+      cookies[key] = value;
+    }
   }
   return cookies;
 }
@@ -68,7 +44,10 @@ export function sessionToken(req) {
   return parseCookies(req.headers.cookie)[COOKIE_NAME] || "";
 }
 
-export function currentAdmin(req) {
+// Valida a assinatura e o prazo do cookie. O usuário em si é carregado do
+// banco pelo middleware, para que desativações e mudanças de perfil valham
+// imediatamente.
+export function readSession(req) {
   const token = sessionToken(req);
   if (!token) return null;
   const separator = token.lastIndexOf(".");
@@ -83,15 +62,16 @@ export function currentAdmin(req) {
   } catch {
     return null;
   }
-  if (!data || data.sub !== admin.id || typeof data.exp !== "number" || data.exp <= Date.now()) return null;
-  return admin;
-}
-
-export function requireAuth(req, res, next) {
-  if (!currentAdmin(req)) {
-    return next(new ApiError(401, "Sessão expirada. Entre novamente."));
+  if (
+    !data ||
+    !Number.isInteger(data.sub) ||
+    data.sub <= 0 ||
+    typeof data.exp !== "number" ||
+    data.exp <= Date.now()
+  ) {
+    return null;
   }
-  return next();
+  return { sub: data.sub };
 }
 
 export function sessionCookie(token) {

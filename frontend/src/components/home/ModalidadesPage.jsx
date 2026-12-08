@@ -13,8 +13,25 @@ eyebrow="Modalidades"
 title="Entenda cada modalidade"
 description="Oito modalidades e dez provas previstas, entre esportes coletivos e individuais, no Campus Itapetinga e em arenas da cidade."
 />
-<section className="bricks py-12 sm:py-14">
-<div className="container-if grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
+<section className="relative overflow-hidden bg-ink py-12 sm:py-14">
+<img
+key={f.name}
+src={f.image}
+alt=""
+aria-hidden="true"
+className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+/>
+<div
+aria-hidden="true"
+className="pointer-events-none absolute inset-0"
+style={{ background: "linear-gradient(100deg, rgba(34,16,11,0.97) 0%, rgba(56,27,17,0.93) 42%, rgba(82,42,25,0.8) 72%, rgba(82,42,25,0.72) 100%)" }}
+/>
+<div
+aria-hidden="true"
+className="pointer-events-none absolute inset-0"
+style={{ background: "linear-gradient(180deg, rgba(34,16,11,0.35) 0%, transparent 35%, rgba(34,16,11,0.45) 100%)" }}
+/>
+<div className="container-if relative grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-10">
 <div>
 <h2 className="text-[24px] font-extrabold leading-tight text-gold sm:text-[28px]">
 Selecione uma modalidade

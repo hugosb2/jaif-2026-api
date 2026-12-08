@@ -1,6 +1,5 @@
-import { OFFICIAL_SITE } from "../data/constants";
 import { SITE_TABS } from "../data/navigation";
-import { ArrowRight, ArrowUpRight, ExternalLink, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import React from "react";
 export function SiteHeader({
   active: d,
@@ -37,13 +36,18 @@ export function SiteHeader({
     R(!1);
   };
   return <header className={"fixed inset-x-0 top-0 z-50 transition-colors duration-300 " + (f || I ? "bg-ink shadow-[0_1px_0_rgba(255,255,255,0.08)]" : "bg-transparent")}>
-      <div className="container-if flex h-[80px] items-center justify-between gap-4">
+      <div className="container-if flex h-24 items-center justify-between gap-4">
         <button type="button" onClick={() => {
         return E("visao");
-      }} className="flex shrink-0 items-center gap-3 text-left" aria-label="JAIF 2026 — ir para o início">
-          <img src="/marca-jaif-2026.png" alt="JAIF 2026 — Jogos Acadêmicos do IF Baiano" className="h-11 w-auto" />
-          <span className="hidden h-8 w-px bg-white/20 sm:block" />
-          <span className="hidden text-[9px] font-bold uppercase leading-[1.35] tracking-[0.18em] text-foam/75 sm:block">
+      }} className="flex min-w-0 shrink-0 items-center gap-3 text-left" aria-label="IF Baiano — Central dos Jogos JAIF 2026">
+          <img
+            src="/ifbaiano-branco.png"
+            alt="Instituto Federal de Educação, Ciência e Tecnologia Baiano"
+            className="w-auto"
+            style={{ height: "clamp(3.25rem, 5.5vw, 3.75rem)" }}
+          />
+          <span className="hidden h-8 w-px bg-white/20 sm:block lg:hidden" />
+          <span className="hidden text-[9px] font-bold uppercase leading-[1.35] tracking-[0.18em] text-foam/75 sm:block lg:hidden">
             Central
             <br />
             dos Jogos
@@ -57,10 +61,6 @@ export function SiteHeader({
                 {S.label}
               </button>;
         })}
-          <a href={OFFICIAL_SITE.source} target="_blank" rel="noreferrer" className="ml-1 inline-flex items-center gap-1.5 rounded-[4px] bg-red px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.08em] text-white transition-colors hover:bg-red-deep">
-            Portal do IF Baiano
-            <ArrowUpRight size={13} />
-          </a>
         </nav>
         <button type="button" onClick={() => {
         return R(S => {
@@ -79,10 +79,6 @@ export function SiteHeader({
                 <ArrowRight size={15} className="text-white/30" />
               </button>;
       })}
-          <a href={OFFICIAL_SITE.source} target="_blank" rel="noreferrer" className="btn-red mt-4 w-full">
-            Portal do IF Baiano
-            <ExternalLink size={14} />
-          </a>
         </nav> : null}
     </header>;
 }

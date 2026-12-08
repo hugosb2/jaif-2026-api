@@ -141,7 +141,7 @@ export function AdminOverviewPanel({
           }, {
             id: "results",
             label: "Atualizar resultados",
-            text: "Medalhas e pódios por modalidade",
+            text: "Placares, medalhas e pódios",
             icon: TrophyIcon
           }, {
             id: "delegations",

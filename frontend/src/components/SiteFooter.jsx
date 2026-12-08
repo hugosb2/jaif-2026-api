@@ -1,6 +1,6 @@
 import { OFFICIAL_SITE } from "../data/constants";
 import { SITE_TABS } from "../data/navigation";
-import { ArrowUpRight, CalendarDays, MapPin, Trophy } from "lucide-react";
+import { ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
 export function SiteFooter({
   onChange: d
 }) {
@@ -11,10 +11,6 @@ export function SiteFooter({
           <p className="mt-4 max-w-xs text-[12.5px] leading-relaxed text-foam/65">
             Central dos Jogos Acadêmicos do IF Baiano. Esporte, integração e protagonismo estudantil
             entre os campi do Instituto.
-          </p>
-          <p className="mt-4 inline-flex items-center gap-2 rounded-[4px] border border-white/15 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.14em] text-foam/70">
-            <MapPin size={12} />
-            Campus Itapetinga · BA
           </p>
         </div>
         <div>
@@ -45,10 +41,6 @@ export function SiteFooter({
             <li className="flex items-center gap-2">
               <MapPin size={13} className="text-gold" />
               Itapetinga — Bahia
-            </li>
-            <li className="flex items-center gap-2">
-              <Trophy size={13} className="text-gold" />
-              2ª edição · 12 campi
             </li>
             <li className="pt-1">
               <a href={OFFICIAL_SITE.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-bold text-white underline decoration-gold/60 decoration-2 underline-offset-4 hover:text-gold">

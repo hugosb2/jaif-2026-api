@@ -83,6 +83,59 @@ export function timeField(value, label, details) {
   return value.trim();
 }
 
+export function emailField(value, label, details, { max = 120 } = {}) {
+  if (typeof value !== "string") {
+    details.push(label + " é obrigatório.");
+    return undefined;
+  }
+  const clean = value.trim().toLowerCase();
+  if (!clean) {
+    details.push(label + " é obrigatório.");
+    return undefined;
+  }
+  if (clean.length > max) {
+    details.push(label + " deve ter no máximo " + max + " caracteres.");
+    return undefined;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
+    details.push(label + " deve ser um e-mail válido.");
+    return undefined;
+  }
+  return clean;
+}
+
+export function passwordField(value, label, details, { required = true, min = 8, max = 200 } = {}) {
+  if (value === undefined || value === null || value === "") {
+    if (required) details.push(label + " é obrigatória.");
+    return undefined;
+  }
+  if (typeof value !== "string") {
+    details.push(label + " deve ser um texto.");
+    return undefined;
+  }
+  if (value.length < min) {
+    details.push(label + " deve ter pelo menos " + min + " caracteres.");
+    return undefined;
+  }
+  if (value.length > max) {
+    details.push(label + " deve ter no máximo " + max + " caracteres.");
+    return undefined;
+  }
+  return value;
+}
+
+export function booleanField(value, label, details, { required = false } = {}) {
+  if (value === undefined || value === null) {
+    if (required) details.push(label + " é obrigatório.");
+    return undefined;
+  }
+  if (typeof value !== "boolean") {
+    details.push(label + " deve ser verdadeiro ou falso.");
+    return undefined;
+  }
+  return value;
+}
+
 export function ensureValid(details) {
   if (details.length > 0) {
     throw new ApiError(400, "Não foi possível salvar os dados enviados.", details);

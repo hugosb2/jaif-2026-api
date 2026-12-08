@@ -2,17 +2,28 @@
   "name": "jaif-2026-api",
   "version": "1.0.0",
   "private": true,
-  "description": "API da Central dos Jogos Acadêmicos do IF Baiano (JAIF 2026).",
+  "description": "API da Central dos Jogos Acadêmicos do IF Baiano (JAIF 2026) — Express + Prisma + SQLite.",
   "type": "module",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "dev": "node --watch src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "postinstall": "prisma generate",
+    "db:deploy": "prisma migrate deploy",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "node scripts/seed.mjs",
+    "db:studio": "prisma studio",
+    "smoke": "node scripts/smoke.mjs",
+    "loadtest": "node scripts/loadtest.mjs"
   },
   "dependencies": {
-    "@vercel/blob": "^2.9.0",
+    "@prisma/client": "6.19.3",
+    "dotenv": "^16.6.1",
     "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "prisma": "6.19.3"
   }
 }

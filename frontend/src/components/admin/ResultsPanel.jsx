@@ -1,7 +1,9 @@
 import { MODALITIES, cardSoft, cardStrong, inputClass } from "../../data/constants";
 import { request } from "../../lib/api";
+import { AdminBackLink } from "./AdminBackLink";
 import { Field } from "../Field";
-import { LoaderCircle, Medal, Plus, RefreshCw, Save, Trash2, Trophy } from "lucide-react";
+import { MatchScoresPanel } from "./MatchScoresPanel";
+import { LoaderCircle, Medal, Pencil, Plus, RefreshCw, Save, Trash2, Trophy } from "lucide-react";
 import React from "react";
 export function ResultsPanel({
   notify: d
@@ -18,10 +20,13 @@ export function ResultsPanel({
     [oe, ue] = React.useState({
       modality: MODALITIES[0].name,
       position: "1",
-      campusId: ""
+      campusId: "",
+      members: ""
     }),
     [_e, ve] = React.useState(!1),
     [ye, Se] = React.useState("");
+  const [formOpen, setFormOpen] = React.useState(false);
+  const [medalEditing, setMedalEditing] = React.useState(false);
   React.useEffect(() => {
     let h = !0;
     _(!0);
@@ -116,6 +121,7 @@ export function ResultsPanel({
           });
         }));
         d("Quadro de medalhas atualizado.");
+        setMedalEditing(false);
         return H();
       } catch (h) {
         d(h.message, "error");
@@ -125,8 +131,8 @@ export function ResultsPanel({
     }
   }
   async function $e(h) {
-    if (h.preventDefault(), Se(""), !oe.modality.trim() || !oe.campusId) {
-      Se("Informe a modalidade e o campus.");
+    if (h.preventDefault(), Se(""), !oe.modality.trim() || !oe.members.trim() || !oe.campusId) {
+      Se("Informe a modalidade, os nomes da equipe e o campus.");
       return;
     }
     ve(!0);
@@ -136,16 +142,59 @@ export function ResultsPanel({
         body: {
           modality: oe.modality.trim(),
           position: Number(oe.position),
-          campusId: Number(oe.campusId)
+          campusId: Number(oe.campusId),
+          members: oe.members.split("\n").map(b => b.trim()).filter(Boolean)
         }
       });
       d("Pódio atualizado.");
+      ue(b => ({
+        ...b,
+        members: ""
+      }));
+      setFormOpen(false);
       return H();
     } catch (b) {
       Se(b.details && b.details.length ? b.details.join(" ") : b.message);
     } finally {
       ve(!1);
     }
+  }
+  function editPodium(h) {
+    ue({
+      modality: h.modality,
+      position: String(h.position),
+      campusId: String(h.campusId),
+      members: (h.members || []).join("\n")
+    });
+    Se("");
+    setFormOpen(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function openPodiumForm() {
+    ue({
+      modality: MODALITIES[0].name,
+      position: "1",
+      campusId: R[0] ? String(R[0].id) : "",
+      members: ""
+    });
+    Se("");
+    setFormOpen(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function closePodiumForm() {
+    setFormOpen(false);
+    Se("");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function startMedalEdit() {
+    F(JSON.parse(JSON.stringify(M)));
+    setMedalEditing(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function cancelMedalEdit() {
+    F(JSON.parse(JSON.stringify(M)));
+    setMedalEditing(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
   async function Qe(h) {
     if (window.confirm("Remover este pódio?")) {
@@ -161,40 +210,49 @@ export function ResultsPanel({
     }
   }
   return <section>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-[5px] border border-[#d8e5d3] bg-white p-1">
+      {formOpen || medalEditing ? null : <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex w-full flex-wrap rounded-[5px] border border-[#d8e5d3] bg-white p-1 sm:inline-flex sm:w-auto">
           {[{
           id: "medals",
-          label: "Quadro de medalhas"
+          label: "Medalhas"
         }, {
           id: "podiums",
-          label: "Pódios por modalidade"
+          label: "Pódios"
+        }, {
+          id: "scores",
+          label: "Placares"
         }].map((h, __i) => {
           return <button key={__i} type="button" onClick={() => {
             return f(h.id);
-          }} aria-pressed={v === h.id} className={"rounded-[3px] px-3 py-2 text-[9.5px] font-extrabold uppercase tracking-[0.05em] transition-colors " + (v === h.id ? "bg-jungle text-white" : "text-stone hover:text-jungle")}>
+          }} aria-pressed={v === h.id} className={"flex h-10 flex-1 items-center justify-center rounded-[3px] px-2 text-[9.5px] font-extrabold uppercase tracking-[0.05em] transition-colors " + (v === h.id ? "bg-jungle text-white" : "text-stone hover:text-jungle")}>
                 {h.label}
               </button>;
         })}
         </div>
-        {v === "medals" ? <button type="button" onClick={Ne} disabled={!Me.length || ze} className="btn-red disabled:cursor-not-allowed disabled:opacity-50">
-            {ze ? <LoaderCircle size={14} className="animate-spin" /> : <Save size={14} />}
-            {ze ? "Salvando..." : "Salvar alterações"}
-          </button> : null}
-      </div>
-      {W ? <div className="mt-4 rounded-[5px] border-l-4 border-red bg-white p-4 shadow-soft">
+      </div>}
+      {W && v !== "scores" ? <div className="mt-4 rounded-[5px] border-l-4 border-red bg-white p-4 shadow-soft">
           <p className="text-[11px] font-bold text-red">Não foi possível carregar os resultados.</p>
           <p className="mt-1 text-[10.5px] text-stone">{W}</p>
           <button type="button" onClick={H} className="mt-3 inline-flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.08em] text-field hover:text-jungle">
             <RefreshCw size={12} /> Tentar novamente
           </button>
         </div> : null}
-      {v === "medals" ? <div className="mt-4">
+      {v === "scores" ? <MatchScoresPanel notify={d} /> : v === "medals" ? <div className="mt-4">
+          {medalEditing ? <AdminBackLink onClick={cancelMedalEdit}>Voltar para o quadro de medalhas</AdminBackLink> : <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-extrabold text-jungle">{R.length} campi no quadro</p>
+              <p className="mt-0.5 text-[10.5px] text-stone">Os valores abaixo são os publicados no site.</p>
+            </div>
+            <button type="button" onClick={startMedalEdit} className="btn-red">
+              <Pencil size={14} />
+              Atualizar medalhas
+            </button>
+          </div>}
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p className="text-[10.5px] text-stone">
-              Preencha as medalhas por campus. O site exibe apenas campi com pelo menos uma medalha.
+              {medalEditing ? "Preencha as medalhas por campus. O site exibe apenas campi com pelo menos uma medalha." : "O quadro público é ordenado por ouro, prata e bronze."}
             </p>
-            {Me.length ? <span className="rounded-[3px] bg-gold/20 px-2 py-1 text-[8.5px] font-extrabold uppercase tracking-[0.05em] text-gold-ink">
+            {medalEditing && Me.length ? <span className="rounded-[3px] bg-gold/20 px-2 py-1 text-[8.5px] font-extrabold uppercase tracking-[0.05em] text-gold-ink">
                 {Me.length} campus(es) com alterações não salvas
               </span> : null}
           </div>
@@ -203,25 +261,25 @@ export function ResultsPanel({
             {L && R.length === 0 ? <div className="flex items-center justify-center py-16">
                 <LoaderCircle size={20} className="animate-spin text-field" />
               </div> : <div className="overflow-x-auto">
-                <table className="w-full min-w-[620px] text-left">
+                <table className="w-full text-left" style={{ minWidth: "560px" }}>
                   <thead className="border-b border-mint bg-[#f7fff6]">
-                    <tr className="text-[8.5px] font-extrabold uppercase tracking-[0.08em] text-stone">
+                    <tr className="text-[10px] font-extrabold uppercase tracking-[0.08em] text-stone">
                       <th className="px-4 py-3 font-extrabold">Campus</th>
                       <th className="px-3 py-3 font-extrabold">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="h-2 w-2 rounded-full bg-[#edc175]" />
+                          <Medal size={12} style={{ color: "#cf9a3a" }} aria-hidden="true" />
                           Ouro
                         </span>
                       </th>
                       <th className="px-3 py-3 font-extrabold">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="h-2 w-2 rounded-full bg-[#c9d1cb]" />
+                          <Medal size={12} style={{ color: "#94a19b" }} aria-hidden="true" />
                           Prata
                         </span>
                       </th>
                       <th className="px-3 py-3 font-extrabold">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="h-2 w-2 rounded-full bg-[#c49a6c]" />
+                          <Medal size={12} style={{ color: "#ad7444" }} aria-hidden="true" />
                           Bronze
                         </span>
                       </th>
@@ -230,7 +288,8 @@ export function ResultsPanel({
                   </thead>
                   <tbody className="divide-y divide-mint">
                     {R.map((h, __i) => {
-                const b = S[h.id] || {
+                const source = medalEditing ? S : M,
+                  b = source[h.id] || {
                     gold: "0",
                     silver: "0",
                     bronze: "0"
@@ -239,25 +298,25 @@ export function ResultsPanel({
                 return <tr key={__i} className="hover:bg-[#fbfff9]">
                           <td className="px-4 py-2.5">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-[11.5px] font-bold text-jungle">{h.name}</span>
+                              <span className="text-[12.5px] font-bold text-jungle">{h.name}</span>
                             </div>
                           </td>
                           <td className="px-3 py-2.5">
-                            <input aria-label={"Ouro de " + h.name} type="number" min="0" max="999" value={b.gold} onChange={O => {
+                            {medalEditing ? <input aria-label={"Ouro de " + h.name} type="number" min="0" max="999" value={b.gold} onChange={O => {
                       return G(h.id, "gold", O.target.value);
-                    }} className="h-8 w-16 rounded-[3px] border border-[#cfe0cc] bg-white px-2 text-center text-[11px] font-bold text-jungle outline-none focus:border-field focus:ring-2 focus:ring-field/15" />
+                    }} className="h-8 w-16 rounded-[3px] border border-[#cfe0cc] bg-white px-2 text-center text-[12px] font-bold text-jungle outline-none focus:border-field focus:ring-2 focus:ring-field/15" /> : <span className="block text-center text-[12px] font-bold text-jungle">{b.gold}</span>}
                           </td>
                           <td className="px-3 py-2.5">
-                            <input aria-label={"Prata de " + h.name} type="number" min="0" max="999" value={b.silver} onChange={O => {
+                            {medalEditing ? <input aria-label={"Prata de " + h.name} type="number" min="0" max="999" value={b.silver} onChange={O => {
                       return G(h.id, "silver", O.target.value);
-                    }} className="h-8 w-16 rounded-[3px] border border-[#cfe0cc] bg-white px-2 text-center text-[11px] font-bold text-jungle outline-none focus:border-field focus:ring-2 focus:ring-field/15" />
+                    }} className="h-8 w-16 rounded-[3px] border border-[#cfe0cc] bg-white px-2 text-center text-[12px] font-bold text-jungle outline-none focus:border-field focus:ring-2 focus:ring-field/15" /> : <span className="block text-center text-[12px] font-bold text-jungle">{b.silver}</span>}
                           </td>
                           <td className="px-3 py-2.5">
-                            <input aria-label={"Bronze de " + h.name} type="number" min="0" max="999" value={b.bronze} onChange={O => {
+                            {medalEditing ? <input aria-label={"Bronze de " + h.name} type="number" min="0" max="999" value={b.bronze} onChange={O => {
                       return G(h.id, "bronze", O.target.value);
-                    }} className="h-8 w-16 rounded-[3px] border border-[#cfe0cc] bg-white px-2 text-center text-[11px] font-bold text-jungle outline-none focus:border-field focus:ring-2 focus:ring-field/15" />
+                    }} className="h-8 w-16 rounded-[3px] border border-[#cfe0cc] bg-white px-2 text-center text-[12px] font-bold text-jungle outline-none focus:border-field focus:ring-2 focus:ring-field/15" /> : <span className="block text-center text-[12px] font-bold text-jungle">{b.bronze}</span>}
                           </td>
-                          <td className="px-4 py-2.5 text-right text-[12px] font-extrabold text-jungle">
+                          <td className="px-4 py-2.5 text-right text-[13px] font-extrabold text-jungle">
                             {y}
                           </td>
                         </tr>;
@@ -265,13 +324,23 @@ export function ResultsPanel({
                   </tbody>
                 </table>
               </div>}
-            <div className="border-t border-mint bg-[#f7fff6] px-4 py-3 text-[9.5px] text-stone">
+            <div className="border-t border-mint bg-[#f7fff6] px-4 py-3 text-[10px] text-stone">
               O quadro público é ordenado por ouro, prata e bronze. Medalhas zeradas não aparecem no
               site.
             </div>
+            {medalEditing ? <div className="flex flex-wrap justify-end gap-2 border-t border-mint bg-white px-4 py-3">
+              <button type="button" onClick={cancelMedalEdit} className="rounded-[4px] border border-[#cfe0cc] bg-white px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.08em] text-jungle transition-colors hover:border-field">
+                Cancelar
+              </button>
+              <button type="button" onClick={Ne} disabled={!Me.length || ze} className="btn-red justify-center disabled:cursor-not-allowed disabled:opacity-50">
+                {ze ? <LoaderCircle size={14} className="animate-spin" /> : <Save size={14} />}
+                {ze ? "Salvando..." : "Salvar alterações"}
+              </button>
+            </div> : null}
           </div>
-        </div> : <div className="mt-4">
-          <form onSubmit={$e} className={cardSoft + " p-5"}>
+        </div> : formOpen ? <div className="mt-4">
+          <AdminBackLink onClick={closePodiumForm}>Voltar para os pódios</AdminBackLink>
+          <form id="podium-form" onSubmit={$e} className={cardSoft + " p-5"}>
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-[9px] font-extrabold uppercase tracking-[0.16em] text-field">
@@ -283,7 +352,7 @@ export function ResultsPanel({
               </div>
               <Medal size={20} className="text-gold-bright" />
             </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_1.4fr_auto]">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <Field label="Modalidade">
                 <input aria-label="Modalidade do pódio" list="podium-modalities" value={oe.modality} onChange={h => {
               return ue(b => {
@@ -323,19 +392,32 @@ export function ResultsPanel({
               })}
                 </select>
               </Field>
-              <div className="flex items-end">
-                <button type="submit" disabled={_e || !R.length} className="btn-red w-full justify-center disabled:cursor-not-allowed disabled:opacity-60">
-                  {_e ? <LoaderCircle size={14} className="animate-spin" /> : <Plus size={14} />}
-                  {_e ? "Salvando..." : "Salvar pódio"}
-                </button>
-              </div>
+              <Field label="Equipe" className="sm:col-span-2">
+                <textarea aria-label="Nomes da equipe do pódio" value={oe.members} onChange={h => {
+              return ue(b => {
+                return {
+                  ...b,
+                  members: h.target.value
+                };
+              });
+            }} placeholder="Um nome por linha" rows={4} maxLength={2000} className="w-full rounded-[4px] border border-[#cfe0cc] bg-[#fbfff9] px-3 py-2 text-[12px] font-medium text-ink outline-none transition-colors placeholder:text-stone/60 focus:border-field focus:ring-2 focus:ring-field/15" required={!0} />
+              </Field>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button type="button" onClick={closePodiumForm} className="rounded-[4px] border border-[#cfe0cc] bg-white px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.08em] text-jungle transition-colors hover:border-field">
+                Cancelar
+              </button>
+              <button type="submit" disabled={_e || !R.length} className="btn-red flex-1 justify-center disabled:cursor-not-allowed disabled:opacity-60">
+                {_e ? <LoaderCircle size={14} className="animate-spin" /> : <Plus size={14} />}
+                {_e ? "Salvando..." : "Salvar pódio"}
+              </button>
             </div>
             {ye ? <div role="alert" className="mt-3 rounded-[4px] border-l-4 border-red bg-[#fff1f1] p-3 text-[11px] text-[#6b1d1d]">
                 {ye}
               </div> : null}
             <p className="mt-3 text-[9.5px] leading-relaxed text-stone">
-              Se a posição já estiver ocupada, o campus é substituído. Cada modalidade aceita até
-              três posições.
+              Se a posição já estiver ocupada, o campus e a equipe são substituídos. Cada modalidade
+              aceita até três posições.
             </p>
             <datalist id="podium-modalities">
               {MODALITIES.map((h, __i) => {
@@ -343,14 +425,29 @@ export function ResultsPanel({
           })}
             </datalist>
           </form>
+        </div> : <div className="mt-4">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-extrabold text-jungle">
+                {T.length} {T.length === 1 ? "pódio registrado" : "pódios registrados"}
+              </p>
+              <p className="mt-0.5 text-[10.5px] text-stone">
+                Cada modalidade tem até três colocações.
+              </p>
+            </div>
+            <button type="button" onClick={openPodiumForm} className="btn-red">
+              <Plus size={14} />
+              Registrar pódio
+            </button>
+          </div>
           {L && T.length === 0 ? <div className="mt-4 flex items-center justify-center rounded-[5px] bg-white py-12 shadow-soft">
               <LoaderCircle size={20} className="animate-spin text-field" />
             </div> : De.length === 0 ? <div className="mt-4 rounded-[5px] border border-dashed border-[#cfe0cc] bg-white p-8 text-center shadow-soft">
               <Trophy size={22} className="mx-auto text-field" />
               <p className="mt-3 text-[14px] font-extrabold text-jungle">Nenhum pódio registrado</p>
               <p className="mx-auto mt-1 max-w-md text-[11px] leading-relaxed text-stone">
-                Use o formulário acima para publicar o primeiro, segundo e terceiro lugar de cada
-                modalidade.
+                Clique em “Registrar pódio” para publicar o primeiro, segundo e terceiro lugar de
+                cada modalidade.
               </p>
             </div> : <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {De.map((h, __i) => {
@@ -367,12 +464,22 @@ export function ResultsPanel({
                             <span className={"flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold " + (b.position === 1 ? "bg-gold/25 text-gold-ink" : b.position === 2 ? "bg-[#eef1ec] text-stone" : "bg-[#f4e4d4] text-[#693624]")}>
                               {b.position}º
                             </span>
-                            <span className="min-w-0 flex-1 truncate text-[11.5px] font-bold text-jungle">
-                              {b.campus}
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-[11.5px] font-bold text-jungle">
+                                {b.campus}
+                              </span>
+                              <span className={"block truncate text-[9.5px] " + (b.members && b.members.length ? "text-stone" : "text-stone/60")}>
+                                {b.members && b.members.length ? b.members.length + (b.members.length === 1 ? " nome na equipe" : " nomes na equipe") : "Equipe não informada"}
+                              </span>
                             </span>
                             <button type="button" onClick={() => {
+                    return editPodium(b);
+                  }} aria-label={"Editar pódio de " + b.campus} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] text-stone transition-colors hover:bg-[#fbfff9] hover:text-jungle">
+                              <Pencil size={12} />
+                            </button>
+                            <button type="button" onClick={() => {
                     return Qe(b.id);
-                  }} aria-label={"Remover pódio de " + b.campus} className="flex h-7 w-7 items-center justify-center rounded-[3px] text-stone transition-colors hover:bg-[#fdecec] hover:text-red">
+                  }} aria-label={"Remover pódio de " + b.campus} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] text-stone transition-colors hover:bg-[#fdecec] hover:text-red">
                               <Trash2 size={13} />
                             </button>
                           </li>;

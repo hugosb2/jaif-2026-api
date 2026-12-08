@@ -1,5 +1,6 @@
 import { cardSoft, cardStrong, inputClass } from "../../data/constants";
 import { request } from "../../lib/api";
+import { AdminBackLink } from "./AdminBackLink";
 import { CampusStatusBadge } from "../CampusStatusBadge";
 import { Field } from "../Field";
 import { LoaderCircle, Pencil, Plus, RefreshCw, Save, Trash2, Users, X } from "lucide-react";
@@ -19,6 +20,7 @@ export function DelegationsPanel({
     [W, K] = React.useState(""),
     [D, setSaving] = React.useState(!1),
     [ze, xe] = React.useState(null);
+  const [formOpen, setFormOpen] = React.useState(false);
   React.useEffect(() => {
     let H = !0;
     I(!0);
@@ -45,6 +47,7 @@ export function DelegationsPanel({
       name: "",
       status: "pending"
     });
+    setFormOpen(false);
     return K("");
   }
   function _e(H) {
@@ -54,13 +57,15 @@ export function DelegationsPanel({
       status: H.status
     });
     K("");
-    return window.setTimeout(() => {
-      var G;
-      (G = document.getElementById("delegation-form")) == null || G.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }, 60);
+    setFormOpen(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function novo() {
+    _(null);
+    z({ name: "", status: "pending" });
+    K("");
+    setFormOpen(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
   async function ve(H) {
     H.preventDefault();
@@ -121,7 +126,7 @@ export function DelegationsPanel({
       return H.status === "inactive";
     }).length;
   return <section>
-      <div className="grid gap-3 sm:grid-cols-3">
+      {formOpen ? null : <div className="grid gap-3 sm:grid-cols-3">
         {[{
         label: "Campi cadastrados",
         value: v.length,
@@ -142,7 +147,8 @@ export function DelegationsPanel({
               <p className="mt-2 text-[23px] font-extrabold leading-none text-jungle">{H.value}</p>
             </div>;
       })}
-      </div>
+      </div>}
+      {formOpen ? <><AdminBackLink onClick={ue}>Voltar para as delegações</AdminBackLink>
       <form id="delegation-form" onSubmit={ve} className={cardSoft + " mt-5 scroll-mt-24 p-5 lg:scroll-mt-5"}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -197,6 +203,15 @@ export function DelegationsPanel({
           e pódios vinculados são removidos ao excluir um campus.
         </p>
       </form>
+      </> : null}
+      {formOpen ? null : <>
+      <div className="mb-4 mt-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-[10.5px] text-stone">{v.length} campi cadastrados</p>
+        <button type="button" onClick={novo} className="btn-red">
+          <Plus size={14} />
+          Nova delegação
+        </button>
+      </div>
       {T ? <div className="mt-4 rounded-[5px] border-l-4 border-red bg-white p-4 shadow-soft">
           <p className="text-[11px] font-bold text-red">Não foi possível carregar as delegações.</p>
           <p className="mt-1 text-[10.5px] text-stone">{T}</p>
@@ -217,7 +232,7 @@ export function DelegationsPanel({
             <Users size={22} className="mx-auto text-field" />
             <p className="mt-2 text-[13px] font-extrabold text-jungle">Nenhum campus cadastrado</p>
             <p className="mt-1 text-[10.5px] text-stone">
-              Use o formulário acima para adicionar a primeira delegação.
+              Clique em “Nova delegação” para adicionar a primeira.
             </p>
           </div> : <div className="overflow-x-auto">
             <table className="w-full min-w-[620px] text-left">
@@ -258,5 +273,6 @@ export function DelegationsPanel({
             </table>
           </div>}
       </div>
+      </>}
     </section>;
 }

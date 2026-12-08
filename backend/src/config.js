@@ -1,8 +1,17 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import dotenv from "dotenv";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(here, "..");
+
+// Carrega backend/.env independentemente do diretório de execução.
+dotenv.config({ path: path.join(ROOT, ".env") });
+
+// O caminho é relativo a backend/prisma/schema.prisma, como o Prisma espera.
+if (!process.env.DATABASE_URL) {
+  process.env.DATABASE_URL = "file:../data/jaif.db";
+}
 
 function toPositiveInt(value, fallback) {
   const parsed = Number.parseInt(String(value ?? ""), 10);
@@ -12,7 +21,8 @@ function toPositiveInt(value, fallback) {
 export const config = {
   env: process.env.NODE_ENV || "development",
   port: toPositiveInt(process.env.PORT, 3001),
-  dataDir: process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(ROOT, "data"),
+  databaseUrl: process.env.DATABASE_URL,
+  isSqlite: String(process.env.DATABASE_URL || "").startsWith("file:"),
   admin: {
     name: (process.env.ADMIN_NAME || "Organização JAIF 2026").trim(),
     email: (process.env.ADMIN_EMAIL || "admin@jaifbaiano.edu.br").trim().toLowerCase(),

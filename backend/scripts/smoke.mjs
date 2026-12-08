@@ -50,11 +50,23 @@ check("público: results", results0.status === 200 && Array.isArray(results0.dat
 
 check("sem sessão: 401", (await call("GET", "/api/auth/me", undefined, { auth: false })).status === 401);
 check("senha errada: 401", (await call("POST", "/api/auth/login", { email: EMAIL, password: "senha-errada" }, { auth: false })).status === 401);
-check("login válido", (await call("POST", "/api/auth/login", { email: EMAIL, password: PASSWORD }, { auth: false })).status === 200);
+const login = await call("POST", "/api/auth/login", { email: EMAIL, password: PASSWORD }, { auth: false });
+check("login válido", login.status === 200, login);
+check("perfil de administrador", login.data?.admin?.role === "admin", login.data);
 check("sessão ativa", (await call("GET", "/api/auth/me")).status === 200);
 
 const summary = await call("GET", "/api/admin/summary");
 check("admin: summary", summary.status === 200 && summary.data.summary, summary);
+
+const users = await call("GET", "/api/admin/users");
+check(
+  "admin: usuários sem senha",
+  users.status === 200 &&
+    Array.isArray(users.data?.users) &&
+    users.data.users.length >= 1 &&
+    users.data.users.every((user) => !("passwordHash" in user)),
+  users,
+);
 
 const createdCampus = await call("POST", "/api/admin/campuses", { name: "Campus Teste", status: "pending" });
 check("campus criado", createdCampus.status === 201, createdCampus);
@@ -87,13 +99,13 @@ check("quadro atualizado", standing.status === 200 && standing.data.standing.gol
 const publicResults = await call("GET", "/api/public/results", undefined, { auth: false });
 check("classificação pública", publicResults.data.standings.some((row) => row.campusId === campusId && row.total === 3), publicResults.data.standings);
 
-const podium = await call("POST", "/api/admin/podiums", { modality: "Futsal", position: 1, campusId });
-check("pódio criado", podium.status === 201 && podium.data.podium.campus === "Campus Teste", podium);
-const podiumAgain = await call("POST", "/api/admin/podiums", { modality: "Futsal", position: 1, campusId: 1 });
+const podium = await call("POST", "/api/admin/podiums", { modality: "Futsal", position: 1, campusId, members: ["Aluno Teste", "Aluna Teste"] });
+check("pódio criado", podium.status === 201 && podium.data.podium.campus === "Campus Teste" && Array.isArray(podium.data.podium.members) && podium.data.podium.members.length === 2, podium);
+const podiumAgain = await call("POST", "/api/admin/podiums", { modality: "Futsal", position: 1, campusId: 1, members: ["Aluno Dois"] });
 const publicPodiums = await call("GET", "/api/public/results", undefined, { auth: false });
 const futsalGroup = publicPodiums.data.podiums.find((item) => item.modality === "Futsal");
-check("pódio público agrupado", futsalGroup && Array.isArray(futsalGroup.places) && futsalGroup.places.some((item) => item.campusId === 1 && item.position === 1), futsalGroup);
-check("pódio substituído", podiumAgain.status === 201 && podiumAgain.data.podium.campusId === 1, podiumAgain);
+check("pódio público agrupado", futsalGroup && Array.isArray(futsalGroup.places) && futsalGroup.places.some((item) => item.campusId === 1 && item.position === 1 && item.members.length === 1 && item.members[0] === "Aluno Dois"), futsalGroup);
+check("pódio substituído", podiumAgain.status === 201 && podiumAgain.data.podium.campusId === 1 && podiumAgain.data.podium.members[0] === "Aluno Dois", podiumAgain);
 const resultsAdmin = await call("GET", "/api/admin/results");
 check("admin: results", resultsAdmin.status === 200 && resultsAdmin.data.podiums.some((p) => p.modality === "Futsal"), resultsAdmin.data?.podiums);
 check("pódio removido", (await call("DELETE", "/api/admin/podiums/" + podiumAgain.data.podium.id)).status === 204);
