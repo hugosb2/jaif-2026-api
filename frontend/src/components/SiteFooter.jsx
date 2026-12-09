@@ -63,14 +63,14 @@ export function SiteFooter({
             <img src="/ldpi-branco.png" alt="LDPI — Laboratório de Desenvolvimento, Pesquisa e Informação" className="h-11 w-auto" />
           </div>
           <div className="mt-5 lg:hidden">
-            <div className="flex items-center justify-end">
-              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-14 w-auto" />
+            <div className="flex items-center gap-3">
+              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-11 w-auto" />
+              <p className="text-[11px] leading-relaxed text-foam/55">
+                Bacharelado em Sistemas de Informação
+                <br />
+                Campus Itapetinga.
+              </p>
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-foam/55">
-              Bacharelado em Sistemas de Informação
-              <br />
-              Campus Itapetinga.
-            </p>
           </div>
           <div className="hidden items-center gap-8 lg:flex">
             <div className="flex-1">
@@ -80,8 +80,8 @@ export function SiteFooter({
               <img src="/ifbaiano-branco.png" alt="Instituto Federal de Educação, Ciência e Tecnologia Baiano" className="mt-3 h-10 w-auto" />
             </div>
             <img src="/ldpi-branco.png" alt="LDPI — Laboratório de Desenvolvimento, Pesquisa e Informação" className="h-12 w-auto" />
-            <div className="flex flex-1 flex-col items-end gap-2">
-              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-16 w-auto" />
+            <div className="flex flex-1 items-center justify-end gap-3">
+              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-10 w-auto" />
               <p className="text-right text-[11px] leading-relaxed text-foam/55">
                 Bacharelado em Sistemas de Informação
                 <br />
