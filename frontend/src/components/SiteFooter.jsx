@@ -64,13 +64,11 @@ export function SiteFooter({
           </div>
           <div className="mt-5 lg:hidden">
             <div className="flex items-center gap-3">
-              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-14 w-auto" />
+              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-12 w-auto" />
               <p className="text-[11px] leading-relaxed text-foam/55">
-                Bacharelado em Sistemas de Informação
+                Bacharelado em Sistemas de Informação
                 <br />
-                Campus Itapetinga
-                <br />
-                IF Baiano · JAIF 2026
+                Campus Itapetinga.
               </p>
             </div>
           </div>
@@ -83,13 +81,11 @@ export function SiteFooter({
             </div>
             <img src="/ldpi-branco.png" alt="LDPI — Laboratório de Desenvolvimento, Pesquisa e Informação" className="h-12 w-auto" />
             <div className="flex flex-1 items-center justify-end gap-3">
-              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-12 w-auto" />
+              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-10 w-auto" />
               <p className="text-right text-[11px] leading-relaxed text-foam/55">
-                Bacharelado em Sistemas de Informação
+                Bacharelado em Sistemas de Informação
                 <br />
-                Campus Itapetinga
-                <br />
-                IF Baiano · JAIF 2026
+                Campus Itapetinga.
               </p>
             </div>
           </div>
