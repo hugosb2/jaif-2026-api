@@ -41,13 +41,6 @@ export async function remove(id) {
   return result.count > 0;
 }
 
-export function setStanding(id, { gold, silver, bronze }) {
-  return prisma.campus.update({
-    where: { id },
-    data: { gold, silver, bronze },
-  });
-}
-
 export async function standings() {
   const campuses = await prisma.campus.findMany({
     where: {
@@ -61,17 +54,6 @@ export async function standings() {
       b.bronze - a.bronze ||
       collator.compare(a.name, b.name)
   );
-}
-
-export async function medalTotals() {
-  const totals = await prisma.campus.aggregate({
-    _sum: { gold: true, silver: true, bronze: true },
-  });
-  return {
-    gold: totals._sum.gold || 0,
-    silver: totals._sum.silver || 0,
-    bronze: totals._sum.bronze || 0,
-  };
 }
 
 export function count() {

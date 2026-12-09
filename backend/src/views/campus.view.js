@@ -21,14 +21,15 @@ export function adminCampus(campus) {
   };
 }
 
-export function standingView(campus) {
+// Quadro de medalhas público: montado a partir do pódio calculado pelo placar.
+export function standingView(row, campusId = null) {
   return {
-    campusId: campus.id,
-    campus: campus.name,
-    gold: campus.gold,
-    silver: campus.silver,
-    bronze: campus.bronze,
-    total: campus.gold + campus.silver + campus.bronze,
+    campusId,
+    campus: row.campus,
+    gold: row.gold,
+    silver: row.silver,
+    bronze: row.bronze,
+    total: row.gold + row.silver + row.bronze,
   };
 }
 
