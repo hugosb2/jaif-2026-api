@@ -1,5 +1,6 @@
 import { DAYS, DAY_LABELS, cardStrong } from "../../data/constants";
 import { request } from "../../lib/api";
+import { roundOf } from "../../lib/rounds";
 import { CircleAlert, LoaderCircle, MapPin, RefreshCw, Save, Search } from "lucide-react";
 import React from "react";
 
@@ -31,6 +32,7 @@ export function MatchScoresPanel({ notify = () => {} }) {
   const [savingId, setSavingId] = React.useState(null);
   const [day, setDay] = React.useState(ALL);
   const [sport, setSport] = React.useState(ALL);
+  const [round, setRound] = React.useState(ALL);
   const [query, setQuery] = React.useState("");
   const [limit, setLimit] = React.useState(PAGE_SIZE);
 
@@ -59,24 +61,44 @@ export function MatchScoresPanel({ notify = () => {} }) {
 
   React.useEffect(() => {
     setLimit(PAGE_SIZE);
-  }, [day, sport, query]);
+  }, [day, sport, round, query]);
 
   const sports = React.useMemo(
     () => [...new Set(matches.map((match) => match.sport))].sort((a, b) => collator.compare(a, b)),
     [matches]
   );
 
+  const roundCounts = React.useMemo(() => {
+    const counts = new Map();
+    for (const match of matches) {
+      const key = roundOf(match.phase);
+      if (!key) continue;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return counts;
+  }, [matches]);
+
+  const rounds = React.useMemo(
+    () => [...roundCounts.keys()].sort((a, b) => collator.compare(a, b)),
+    [roundCounts]
+  );
+
+  React.useEffect(() => {
+    if (round !== ALL && !roundCounts.has(round)) setRound(ALL);
+  }, [round, rounds.join("|")]);
+
   const visible = React.useMemo(() => {
     const term = query.trim().toLowerCase();
     return matches.filter((match) => {
       if (day !== ALL && match.day !== day) return false;
       if (sport !== ALL && match.sport !== sport) return false;
+      if (round !== ALL && roundOf(match.phase) !== round) return false;
       if (!term) return true;
       return [match.sport, match.teamA, match.teamB, match.phase, match.venue].some((value) =>
         String(value || "").toLowerCase().includes(term)
       );
     });
-  }, [matches, day, sport, query]);
+  }, [matches, day, sport, round, query]);
 
   const shown = visible.slice(0, limit);
   const scored = visible.filter(
@@ -228,7 +250,20 @@ export function MatchScoresPanel({ notify = () => {} }) {
               <option key={value} value={value}>{value}</option>
             ))}
           </select>
-          <div className="flex min-w-0 items-center gap-2 rounded-[4px] border border-[#cfe0cc] bg-[#fbfff9] px-3">
+          <select
+            value={round}
+            onChange={(event) => setRound(event.target.value)}
+            aria-label="Filtrar por rodada"
+            className="h-11 w-full rounded-[4px] border border-[#cfe0cc] bg-white px-2.5 text-[12px] font-bold text-jungle outline-none focus:border-field"
+          >
+            <option value={ALL}>Todas as rodadas</option>
+            {rounds.map((value) => (
+              <option key={value} value={value}>
+                {value} ({roundCounts.get(value)})
+              </option>
+            ))}
+          </select>
+          <div className="flex min-w-0 items-center gap-2 rounded-[4px] border border-[#cfe0cc] bg-[#fbfff9] px-3 sm:col-span-2">
           <Search size={15} className="shrink-0 text-stone" />
           <input
             type="search"
@@ -255,7 +290,7 @@ export function MatchScoresPanel({ notify = () => {} }) {
       {visible.length === 0 ? (
         <div className={cardStrong + " px-4 py-10 text-center"}>
           <p className="text-[12px] font-bold text-jungle">Nenhuma partida encontrada.</p>
-          <p className="mt-1 text-[10.5px] text-stone">Ajuste o dia, a modalidade ou a busca.</p>
+          <p className="mt-1 text-[10.5px] text-stone">Ajuste o dia, a modalidade, a rodada ou a busca.</p>
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">

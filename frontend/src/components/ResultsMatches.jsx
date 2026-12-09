@@ -1,4 +1,5 @@
 import { DAY_LABELS } from "../data/constants";
+import { roundOf } from "../lib/rounds";
 import { CalendarDays, Check, MapPin } from "lucide-react";
 import React from "react";
 
@@ -63,6 +64,7 @@ function ResultRow({ match: m }) {
 export function ResultsMatches({ matches }) {
   const [day, setDay] = React.useState(ALL);
   const [sport, setSport] = React.useState(ALL);
+  const [round, setRound] = React.useState(ALL);
   const days = React.useMemo(() => [...new Set(matches.map((m) => m.day))].sort((a, b) => a.localeCompare(b, "pt-BR")), [matches]);
   const dayMatches = React.useMemo(() => matches.filter((m) => day === ALL || m.day === day), [matches, day]);
   const sportCounts = React.useMemo(() => {
@@ -73,14 +75,34 @@ export function ResultsMatches({ matches }) {
   const sports = React.useMemo(() => [...sportCounts.keys()].sort((a, b) => collator.compare(a, b)), [sportCounts]);
   const sportsKey = sports.join("|");
   const activeSport = sport === ALL || sportCounts.has(sport) ? sport : ALL;
-  const bySport = React.useMemo(
+  const sportMatches = React.useMemo(
     () => dayMatches.filter((m) => activeSport === ALL || m.sport === activeSport),
     [dayMatches, activeSport]
+  );
+  const roundCounts = React.useMemo(() => {
+    const counts = new Map();
+    for (const match of sportMatches) {
+      const key = roundOf(match.phase);
+      if (!key) continue;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return counts;
+  }, [sportMatches]);
+  const rounds = React.useMemo(() => [...roundCounts.keys()].sort((a, b) => collator.compare(a, b)), [roundCounts]);
+  const roundsKey = rounds.join("|");
+  const activeRound = round === ALL || roundCounts.has(round) ? round : ALL;
+  const bySport = React.useMemo(
+    () => sportMatches.filter((m) => activeRound === ALL || roundOf(m.phase) === activeRound),
+    [sportMatches, activeRound]
   );
 
   React.useEffect(() => {
     if (sport !== ALL && !sports.includes(sport)) setSport(ALL);
   }, [sport, sportsKey]);
+
+  React.useEffect(() => {
+    if (round !== ALL && !rounds.includes(round)) setRound(ALL);
+  }, [round, roundsKey]);
 
   const grouped = React.useMemo(() => {
     return days.filter((d) => day === ALL || d === day).map((d) => {
@@ -130,6 +152,17 @@ export function ResultsMatches({ matches }) {
               </button>;
           })}
         </div>
+        {rounds.length > 0 ? <>
+          <p className="mt-4 text-[9px] font-extrabold uppercase tracking-[0.08em] text-stone">Rodada</p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            <button type="button" onClick={() => setRound(ALL)} aria-pressed={activeRound === ALL} className={"rounded-[4px] border px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.05em] transition-colors " + (activeRound === ALL ? "border-field bg-field text-white" : "border-sage bg-white text-jungle hover:border-field")}>
+              Todas
+            </button>
+            {rounds.map((r) => <button key={r} type="button" onClick={() => setRound(r)} aria-pressed={activeRound === r} title={r} className={"rounded-[4px] border px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.05em] transition-colors " + (activeRound === r ? "border-field bg-field text-white" : "border-sage bg-white text-jungle hover:border-field")}>
+                {r} <span className={"opacity-60"}>{roundCounts.get(r)}</span>
+              </button>)}
+          </div>
+        </> : null}
       </div>
       <div className="p-4 sm:p-5">
         {grouped.length === 0 ? <div className="rounded-[4px] border border-dashed border-sage bg-[#fbfff9] px-5 py-10 text-center text-[12px] text-stone">
