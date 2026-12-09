@@ -62,9 +62,12 @@ export function SiteFooter({
             </div>
             <img src="/ldpi-branco.png" alt="LDPI — Laboratório de Desenvolvimento, Pesquisa e Informação" className="h-11 w-auto" />
           </div>
-          <p className="mt-4 text-[11px] leading-relaxed text-foam/55 lg:hidden">
-            Bacharelado em Sistemas de Informação - Campus Itapetinga.
-          </p>
+          <div className="mt-4 flex items-center gap-3 lg:hidden">
+            <img src="/si-branco.png" alt="Sistemas de Informação" className="h-8 w-auto" />
+            <p className="text-[11px] leading-relaxed text-foam/55">
+              Bacharelado em Sistemas de Informação - Campus Itapetinga.
+            </p>
+          </div>
           <div className="hidden items-center gap-8 lg:flex">
             <div className="flex-1">
               <p className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-foam/45">
@@ -73,7 +76,8 @@ export function SiteFooter({
               <img src="/ifbaiano-branco.png" alt="Instituto Federal de Educação, Ciência e Tecnologia Baiano" className="mt-3 h-10 w-auto" />
             </div>
             <img src="/ldpi-branco.png" alt="LDPI — Laboratório de Desenvolvimento, Pesquisa e Informação" className="h-12 w-auto" />
-            <div className="flex-1">
+            <div className="flex flex-1 items-center justify-end gap-3">
+              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-9 w-auto" />
               <p className="text-right text-[11px] leading-relaxed text-foam/55">
                 Bacharelado em Sistemas de Informação - Campus Itapetinga.
               </p>
