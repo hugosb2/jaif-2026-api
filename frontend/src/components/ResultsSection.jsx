@@ -93,8 +93,8 @@ function MedalTable({ standings }) {
         </table>
       </div>
       <div className="border-t border-mint bg-[#f7fff6] px-5 py-3 text-[10.5px] leading-relaxed text-stone">
-        Critério de classificação: ouro, prata e bronze. O campus com melhor campanha recebe o
-        troféu de campeão geral.
+        O quadro de medalhas é calculado automaticamente pelo placar: o campeão de cada
+        modalidade leva ouro, o vice leva prata e o terceiro lugar leva bronze.
       </div>
     </div>;
 }
@@ -103,10 +103,10 @@ function PodiumGrid({ podiums, onOpenTeam }) {
   return <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {podiums.map((podium) => {
         const champion = podium.places.find((entry) => entry.position === 1);
-        return <article key={podium.modality} className="overflow-hidden rounded-[5px] bg-white shadow-soft">
+        return <article key={podium.label} className="overflow-hidden rounded-[5px] bg-white shadow-soft">
           <div className="border-b border-white/15 bg-jungle px-4 py-3">
             <div className="flex items-start justify-between gap-2">
-              <h3 className="text-[12px] font-extrabold text-white">{podium.modality}</h3>
+              <h3 className="text-[12px] font-extrabold text-white">{podium.label}</h3>
               <Trophy size={15} className="shrink-0 text-gold-bright" />
             </div>
             <p className="mt-2 flex flex-wrap items-center gap-2 text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-white">
@@ -114,7 +114,7 @@ function PodiumGrid({ podiums, onOpenTeam }) {
                 <Medal size={11} className="shrink-0 text-gold-bright" />
                 Campeão
               </span>
-              <span className="min-w-0 break-words">{champion ? champion.campus : "A definir"}</span>
+              <span className="min-w-0 break-words">{champion ? champion.campus : "Não houve disputa"}</span>
             </p>
             {champion ? <button type="button" onClick={() => onOpenTeam(podium, champion)} className="mt-1 inline-flex items-center gap-1 text-[9.5px] font-extrabold uppercase tracking-[0.06em] text-white transition-colors hover:underline">
                 Ver equipe
@@ -127,7 +127,7 @@ function PodiumGrid({ podiums, onOpenTeam }) {
               return <li key={position} className="px-4 py-2.5">
                   <p className="flex flex-wrap items-center gap-2 text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-gold-ink">
                     <span>{position}º lugar</span>
-                    <span className="min-w-0 break-words">{place ? place.campus : "A definir"}</span>
+                    <span className="min-w-0 break-words">{place ? place.campus : "Não houve disputa"}</span>
                   </p>
                   {place ? <button type="button" onClick={() => onOpenTeam(podium, place)} className="mt-1 inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-[0.06em] text-field transition-colors hover:text-jungle">
                       Ver equipe
@@ -249,7 +249,7 @@ export function ResultsSection({ onChange }) {
   const podiums = data ? data.podiums : [];
   const matches = (data ? data.matches || [] : []).filter((match) => match.scoreA !== null && match.scoreA !== undefined && match.scoreB !== null && match.scoreB !== undefined);
   const medalTotal = standings.reduce((total, row) => total + row.total, 0);
-  const podiumTotal = podiums.reduce((total, row) => total + row.places.length, 0);
+  const podiumTotal = podiums.length;
   const hasResults = standings.length > 0 || podiums.length > 0 || matches.length > 0;
   const tabs = [
     { key: "jogos", label: "Jogos", count: matches.length, icon: CalendarDays },
@@ -260,7 +260,7 @@ export function ResultsSection({ onChange }) {
 
   function openTeam(podium, place) {
     setTeam({
-      modality: podium.modality,
+      modality: podium.label,
       position: place.position,
       campus: place.campus,
       members: place.members || [],

@@ -52,18 +52,33 @@ export function SiteFooter({
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-if flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-foam/45">
-              Realização
-            </p>
-            <div className="mt-3">
-              <img src="/ifbaiano-branco.png" alt="Instituto Federal de Educação, Ciência e Tecnologia Baiano" className="h-10 w-auto" />
+        <div className="container-if py-8">
+          <div className="flex items-center justify-between gap-6 lg:hidden">
+            <div>
+              <p className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-foam/45">
+                Realização
+              </p>
+              <img src="/ifbaiano-branco.png" alt="Instituto Federal de Educação, Ciência e Tecnologia Baiano" className="mt-3 h-10 w-auto" />
+            </div>
+            <img src="/ldpi-branco.png" alt="LDPI — Laboratório de Desenvolvimento, Pesquisa e Informação" className="h-11 w-auto" />
+          </div>
+          <p className="mt-4 text-[11px] leading-relaxed text-foam/55 lg:hidden">
+            Instituto Federal de Educação, Ciência e Tecnologia Baiano — Campus Itapetinga.
+          </p>
+          <div className="hidden items-center gap-8 lg:flex">
+            <div className="flex-1">
+              <p className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-foam/45">
+                Realização
+              </p>
+              <img src="/ifbaiano-branco.png" alt="Instituto Federal de Educação, Ciência e Tecnologia Baiano" className="mt-3 h-10 w-auto" />
+            </div>
+            <img src="/ldpi-branco.png" alt="LDPI — Laboratório de Desenvolvimento, Pesquisa e Informação" className="h-12 w-auto" />
+            <div className="flex-1">
+              <p className="text-right text-[11px] leading-relaxed text-foam/55">
+                Instituto Federal de Educação, Ciência e Tecnologia Baiano — Campus Itapetinga.
+              </p>
             </div>
           </div>
-          <p className="max-w-xs text-[11px] leading-relaxed text-foam/55 sm:text-right">
-            Instituto Federal de Educação, Ciência e Tecnologia Baiano — Ministério da Educação.
-          </p>
         </div>
       </div>
       <div className="border-t border-white/10">
