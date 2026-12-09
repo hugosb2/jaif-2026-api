@@ -53,39 +53,27 @@ export function SiteFooter({
       </div>
       <div className="border-t border-white/10">
         <div className="container-if py-8">
-          <div className="flex items-center justify-between gap-6 lg:hidden">
-            <div>
-              <p className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-foam/45">
-                Realização
-              </p>
-              <img src="/ifbaiano-branco.png" alt="Instituto Federal de Educação, Ciência e Tecnologia Baiano" className="mt-3 h-10 w-auto" />
-            </div>
-            <img src="/ldpi-branco.png" alt="LDPI — Laboratório de Desenvolvimento, Pesquisa e Informação" className="h-11 w-auto" />
-          </div>
-          <div className="mt-5 lg:hidden">
-            <div className="flex items-center gap-3">
-              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-12 w-auto" />
-              <p className="text-[11px] leading-relaxed text-foam/55">
-                Bacharelado em Sistemas de Informação
-                <br />
-                Campus Itapetinga.
-              </p>
-            </div>
+          <div className="flex flex-col items-center text-center lg:hidden">
+            <img src="/ifbaiano-branco.png" alt="Instituto Federal de Educação, Ciência e Tecnologia Baiano" className="h-10 w-auto" />
+            <img src="/ldpi-branco.png" alt="LDPI — Laboratório de Desenvolvimento, Pesquisa e Informação" className="mt-5 h-11 w-auto" />
+            <img src="/si-branco.png" alt="Sistemas de Informação" className="mt-6 h-12 w-auto" />
+            <p className="mt-3 text-[11px] leading-relaxed text-foam/55">
+              <span className="block">Bacharelado em</span>
+              <span className="block">Sistemas de Informação</span>
+              <span className="block">Campus Itapetinga.</span>
+            </p>
           </div>
           <div className="hidden items-center gap-8 lg:flex">
             <div className="flex-1">
-              <p className="text-[9px] font-extrabold uppercase tracking-[0.2em] text-foam/45">
-                Realização
-              </p>
-              <img src="/ifbaiano-branco.png" alt="Instituto Federal de Educação, Ciência e Tecnologia Baiano" className="mt-3 h-10 w-auto" />
+              <img src="/ifbaiano-branco.png" alt="Instituto Federal de Educação, Ciência e Tecnologia Baiano" className="h-10 w-auto" />
             </div>
             <img src="/ldpi-branco.png" alt="LDPI — Laboratório de Desenvolvimento, Pesquisa e Informação" className="h-12 w-auto" />
-            <div className="flex flex-1 items-center justify-end gap-3">
-              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-10 w-auto" />
+            <div className="flex flex-1 items-center justify-end gap-4">
+              <img src="/si-branco.png" alt="Sistemas de Informação" className="h-12 w-auto shrink-0" />
               <p className="text-right text-[11px] leading-relaxed text-foam/55">
-                Bacharelado em Sistemas de Informação
-                <br />
-                Campus Itapetinga.
+                <span className="block">Bacharelado em</span>
+                <span className="block">Sistemas de Informação</span>
+                <span className="block">Campus Itapetinga.</span>
               </p>
             </div>
           </div>
