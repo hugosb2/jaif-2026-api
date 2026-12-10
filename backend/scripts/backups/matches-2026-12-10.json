@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-10T13:46:46.050Z",
+  "capturedAt": "2026-12-10T14:15:57.905Z",
   "source": "https://api.jaif2026.com.br/api/public/schedule",
   "total": 93,
   "matches": [
@@ -14,7 +14,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 98,
@@ -27,7 +29,9 @@
       "venue": "IF Baiano - Campus Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 99,
@@ -40,7 +44,9 @@
       "venue": "Praça da Lagoa",
       "status": "finished",
       "scoreA": 2,
-      "scoreB": 0
+      "scoreB": 0,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 100,
@@ -53,7 +59,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 3,
@@ -66,7 +74,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "finished",
       "scoreA": 7,
-      "scoreB": 1
+      "scoreB": 1,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 101,
@@ -79,7 +89,9 @@
       "venue": "IF Baiano - Campus Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 102,
@@ -90,9 +102,11 @@
       "teamA": "Teixeira de Freitas",
       "teamB": "Catu",
       "venue": "Praça da Lagoa",
-      "status": "scheduled",
-      "scoreA": null,
-      "scoreB": null
+      "status": "finished",
+      "scoreA": 2,
+      "scoreB": 0,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 5,
@@ -105,7 +119,9 @@
       "venue": "Praça da Lagoa",
       "status": "finished",
       "scoreA": 2,
-      "scoreB": 0
+      "scoreB": 0,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 103,
@@ -118,7 +134,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "finished",
       "scoreA": 2,
-      "scoreB": 0
+      "scoreB": 0,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 104,
@@ -131,7 +149,9 @@
       "venue": "IF Baiano - Campus Itapetinga",
       "status": "finished",
       "scoreA": 2,
-      "scoreB": 0
+      "scoreB": 0,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 105,
@@ -144,7 +164,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 8,
@@ -157,7 +179,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "finished",
       "scoreA": 2,
-      "scoreB": 1
+      "scoreB": 1,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 9,
@@ -170,7 +194,9 @@
       "venue": "Praça da Lagoa",
       "status": "finished",
       "scoreA": 2,
-      "scoreB": 0
+      "scoreB": 0,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 106,
@@ -181,9 +207,11 @@
       "teamA": "Bom Jesus da Lapa",
       "teamB": "Guanambi",
       "venue": "Ginásio Poliesportivo de Itapetinga",
-      "status": "scheduled",
-      "scoreA": null,
-      "scoreB": null
+      "status": "finished",
+      "scoreA": 0,
+      "scoreB": 2,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 107,
@@ -196,7 +224,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 108,
@@ -209,7 +239,9 @@
       "venue": "Praça da Lagoa",
       "status": "finished",
       "scoreA": 2,
-      "scoreB": 0
+      "scoreB": 0,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 12,
@@ -222,7 +254,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "finished",
       "scoreA": 9,
-      "scoreB": 2
+      "scoreB": 2,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 15,
@@ -235,7 +269,9 @@
       "venue": "Colégio Estadual Alfredo Dutra",
       "status": "finished",
       "scoreA": 3,
-      "scoreB": 4
+      "scoreB": 4,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 109,
@@ -248,7 +284,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 110,
@@ -261,7 +299,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 111,
@@ -274,7 +314,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "finished",
       "scoreA": 2,
-      "scoreB": 0
+      "scoreB": 0,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 16,
@@ -287,7 +329,9 @@
       "venue": "Colégio Estadual Alfredo Dutra",
       "status": "finished",
       "scoreA": 2,
-      "scoreB": 11
+      "scoreB": 11,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 17,
@@ -300,7 +344,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 112,
@@ -311,9 +357,11 @@
       "teamA": "Senhor do Bonfim",
       "teamB": "Teixeira de Freitas",
       "venue": "Praça da Lagoa",
-      "status": "scheduled",
-      "scoreA": null,
-      "scoreB": null
+      "status": "finished",
+      "scoreA": 0,
+      "scoreB": 2,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 113,
@@ -324,9 +372,11 @@
       "teamA": "Valença",
       "teamB": "Senhor do Bonfim",
       "venue": "Colégio Estadual Alfredo Dutra",
-      "status": "scheduled",
-      "scoreA": null,
-      "scoreB": null
+      "status": "finished",
+      "scoreA": 6,
+      "scoreB": 3,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 114,
@@ -338,8 +388,10 @@
       "teamB": "Itapetinga",
       "venue": "Centro Social Urbano (CSU)",
       "status": "live",
-      "scoreA": 9,
-      "scoreB": 6
+      "scoreA": 18,
+      "scoreB": 18,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 115,
@@ -352,7 +404,9 @@
       "venue": "Colégio Estadual Alfredo Dutra",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 23,
@@ -365,7 +419,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 116,
@@ -378,7 +434,9 @@
       "venue": "Colégio Estadual Alfredo Dutra",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 117,
@@ -391,7 +449,9 @@
       "venue": "Colégio Estadual Alfredo Dutra",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 118,
@@ -404,7 +464,9 @@
       "venue": "IF Baiano - Campus Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 119,
@@ -417,7 +479,9 @@
       "venue": "IF Baiano - Campus Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 120,
@@ -430,7 +494,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 121,
@@ -443,7 +509,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 122,
@@ -456,7 +524,9 @@
       "venue": "IF Baiano - Campus Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 123,
@@ -469,7 +539,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 124,
@@ -482,7 +554,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 125,
@@ -495,7 +569,9 @@
       "venue": "IF Baiano - Campus Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 126,
@@ -508,7 +584,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 127,
@@ -521,7 +599,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 128,
@@ -534,7 +614,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 129,
@@ -547,7 +629,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 130,
@@ -560,7 +644,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 131,
@@ -573,7 +659,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 132,
@@ -586,7 +674,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 133,
@@ -599,7 +689,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 134,
@@ -612,7 +704,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 135,
@@ -625,7 +719,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 136,
@@ -638,7 +734,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 137,
@@ -651,7 +749,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 138,
@@ -664,7 +764,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 139,
@@ -677,7 +779,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 140,
@@ -690,7 +794,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 141,
@@ -703,7 +809,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 142,
@@ -716,7 +824,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 143,
@@ -729,7 +839,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 144,
@@ -742,7 +854,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 145,
@@ -755,7 +869,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 146,
@@ -768,7 +884,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 147,
@@ -781,7 +899,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 148,
@@ -794,7 +914,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 149,
@@ -807,7 +929,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 150,
@@ -820,7 +944,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 151,
@@ -833,7 +959,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 152,
@@ -846,7 +974,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 153,
@@ -859,7 +989,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 154,
@@ -872,7 +1004,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 155,
@@ -885,7 +1019,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 156,
@@ -898,7 +1034,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 157,
@@ -911,7 +1049,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 158,
@@ -924,7 +1064,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 159,
@@ -937,7 +1079,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 160,
@@ -950,7 +1094,9 @@
       "venue": "IF Baiano - Campus Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 161,
@@ -963,7 +1109,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 162,
@@ -976,7 +1124,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 163,
@@ -989,7 +1139,9 @@
       "venue": "IF Baiano - Campus Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 164,
@@ -1002,7 +1154,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 165,
@@ -1015,7 +1169,9 @@
       "venue": "Centro Social Urbano (CSU)",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 166,
@@ -1028,7 +1184,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 167,
@@ -1041,7 +1199,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 168,
@@ -1054,7 +1214,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 169,
@@ -1067,7 +1229,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 170,
@@ -1080,7 +1244,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 171,
@@ -1093,7 +1259,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 172,
@@ -1106,7 +1274,9 @@
       "venue": "Ginásio Poliesportivo de Itapetinga",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 173,
@@ -1119,7 +1289,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 174,
@@ -1132,7 +1304,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 175,
@@ -1145,7 +1319,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 176,
@@ -1158,7 +1334,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 177,
@@ -1171,7 +1349,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 178,
@@ -1184,7 +1364,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 179,
@@ -1197,7 +1379,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     },
     {
       "id": 180,
@@ -1210,7 +1394,9 @@
       "venue": "Praça da Lagoa",
       "status": "scheduled",
       "scoreA": null,
-      "scoreB": null
+      "scoreB": null,
+      "woA": null,
+      "woB": null
     }
   ]
 }
