@@ -136,3 +136,20 @@ Em **Resultados → Medalhas** existe agora um seletor `Automático / Manual`:
 A escolha fica gravada na tabela `Setting` (chave `medals.mode`), criada pela
 migração `add_setting` — por isso o `npx prisma migrate deploy` do passo 3 é
 obrigatório antes de usar o painel.
+
+## Backup e restauração das partidas
+
+O estado real das partidas foi fotografado em
+`backend/scripts/backups/matches-2026-12-10.json` (93 partidas, com placares e
+status). Ele é versionado, então chega junto no `git pull`.
+
+- `npm run db:official` **usa esse snapshot como rede de segurança**: se o banco
+  estiver vazio (ou uma migração recriar tudo), os placares voltam do snapshot.
+- Para voltar exatamente ao estado do snapshot:
+
+```bash
+npm run db:restore -- --dry-run   # confere
+npm run db:restore                # aplica (substitui as partidas pelo snapshot)
+```
+
+  Para um snapshot específico: `npm run db:restore -- scripts/backups/<arquivo>.json`.
