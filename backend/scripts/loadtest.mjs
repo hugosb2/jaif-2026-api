@@ -179,7 +179,7 @@ const ADMIN_ROUTES = [
   { weight: 30, path: "/api/admin/matches", label: "matches" },
   { weight: 20, path: "/api/admin/campuses", label: "campuses" },
   { weight: 20, path: "/api/admin/results", label: "results" },
-  { weight: 5, path: "/api/admin/podiums", label: "podiums" },
+  { weight: 5, path: "/api/admin/gallery", label: "gallery" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -215,7 +215,7 @@ async function buildScenario(name) {
       method: "POST",
       headers,
       body: JSON.stringify({
-        day: "09/12",
+        day: "10/12",
         time: "08:00",
         sport: "Futsal",
         phase: "Carga",

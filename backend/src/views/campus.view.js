@@ -21,7 +21,7 @@ export function adminCampus(campus) {
   };
 }
 
-// Quadro de medalhas público: montado a partir do pódio calculado pelo placar.
+// Quadro de medalhas público: montado a partir dos resultados calculados pelo placar.
 export function standingView(row, campusId = null) {
   return {
     campusId,

@@ -13,6 +13,9 @@ export function createApp({ staticDir } = {}) {
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
+  // A galeria envia a imagem embutida (data URL): esse prefixo aceita um corpo
+  // maior antes do parser padrão, que continua valendo para o resto da API.
+  app.use("/api/admin/gallery", express.json({ limit: "6mb" }));
   app.use(express.json({ limit: "100kb" }));
   app.use(securityHeaders);
 

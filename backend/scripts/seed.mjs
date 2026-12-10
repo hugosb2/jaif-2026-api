@@ -1,10 +1,12 @@
 // Popula o banco SQLite a partir de backend/data/db.json (dados legados)
-// ou, quando o arquivo não existe, cria os 12 campi iniciais.
+// ou, quando o arquivo não existe, cria os 12 campi e aplica a tabela oficial
+// de jogos de 2026 (scripts/official-schedule.mjs).
 import fs from "node:fs/promises";
 import path from "node:path";
 import { ROOT } from "../src/config.js";
 import { prisma } from "../src/db/prisma.js";
 import { normalizedKey } from "../src/utils/text.js";
+import { OFFICIAL_MATCHES } from "./official-schedule.mjs";
 
 const SEED_CAMPUSES = [
   "Alagoinhas",
@@ -90,41 +92,24 @@ async function seedFromLegacy(legacy) {
       await tx.match.create({ data });
     }
 
-    const podiums = Array.isArray(legacy.podiums) ? legacy.podiums : [];
-    const seen = new Set();
-    for (const podium of podiums) {
-      if (!podium || typeof podium.modality !== "string" || !podium.modality.trim()) continue;
-      const campusId = Number(podium.campusId);
-      const position = Number(podium.position);
-      if (!campusIds.has(campusId) || ![1, 2, 3].includes(position)) continue;
-      const modality = podium.modality.trim();
-      const key = normalizedKey(modality) + ":" + position;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const rawMembers = Array.isArray(podium.members)
-        ? podium.members
-        : typeof podium.members === "string"
-          ? podium.members.split(/\r?\n/)
-          : [];
-      const members = rawMembers
-        .map((name) => (typeof name === "string" ? name.trim() : ""))
-        .filter(Boolean)
-        .slice(0, 40);
-      const data = {
-        modality,
-        modalityKey: normalizedKey(modality),
-        position,
-        campusId,
-        members: members.length ? members.join("\n") : null,
-        createdAt: dateOrNow(podium.createdAt),
-        updatedAt: dateOrNow(podium.updatedAt),
-      };
-      if (Number.isInteger(Number(podium.id)) && Number(podium.id) > 0) data.id = Number(podium.id);
-      await tx.podium.create({ data });
-    }
   });
 
   return true;
+}
+
+function officialMatchData(match) {
+  return {
+    day: match.day,
+    time: match.time,
+    sport: match.sport,
+    phase: match.phase,
+    teamA: match.teamA,
+    teamB: match.teamB,
+    venue: match.venue,
+    status: "scheduled",
+    scoreA: null,
+    scoreB: null,
+  };
 }
 
 async function seedDefault() {
@@ -134,6 +119,7 @@ async function seedDefault() {
         data: { name, nameKey: normalizedKey(name), status: "confirmed" },
       });
     }
+    await tx.match.createMany({ data: OFFICIAL_MATCHES.map(officialMatchData) });
   });
 }
 
@@ -145,17 +131,17 @@ try {
     const legacy = await readLegacy();
     const migrated = legacy ? await seedFromLegacy(legacy) : false;
     if (!migrated) await seedDefault();
-    const [campuses, matches, podiums] = await Promise.all([
+    const [campuses, matches] = await Promise.all([
       prisma.campus.count(),
       prisma.match.count(),
-      prisma.podium.count(),
     ]);
     console.log(
       "[seed] concluído: " +
         campuses + " campus(es), " +
-        matches + " partida(s), " +
-        podiums + " pódio(s)" +
-        (migrated ? " (migrados de backend/data/db.json)." : " (seed inicial).")
+        matches + " partida(s)" +
+        (migrated
+          ? " (migrados de backend/data/db.json)."
+          : " (seed inicial + tabela oficial de 2026).")
     );
   }
 } catch (error) {

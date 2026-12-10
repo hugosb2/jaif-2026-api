@@ -7,3 +7,4 @@ export const publicRouter = Router();
 publicRouter.get("/schedule", asyncHandler(controller.schedule));
 publicRouter.get("/results", asyncHandler(controller.results));
 publicRouter.get("/campuses", asyncHandler(controller.campuses));
+publicRouter.get("/gallery", asyncHandler(controller.gallery));

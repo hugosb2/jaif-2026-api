@@ -50,16 +50,6 @@ async function main() {
     createdAt: toDate(row.createdAt),
     updatedAt: toDate(row.updatedAt),
   }));
-  const podiums = rows("Podium").map((row) => ({
-    id: row.id,
-    modality: row.modality,
-    modalityKey: row.modalityKey,
-    position: row.position,
-    campusId: row.campusId,
-    members: row.members,
-    createdAt: toDate(row.createdAt),
-    updatedAt: toDate(row.updatedAt),
-  }));
   const logs = rows("AuditLog").map((row) => ({
     id: row.id,
     userId: row.userId,
@@ -76,15 +66,14 @@ async function main() {
   }));
 
   await prisma.$executeRawUnsafe(
-    'TRUNCATE TABLE "AuditLog", "Podium", "Match", "Campus", "User" RESTART IDENTITY CASCADE'
+    'TRUNCATE TABLE "AuditLog", "Match", "Campus", "User" RESTART IDENTITY CASCADE'
   );
   await prisma.user.createMany({ data: users });
   await prisma.campus.createMany({ data: campuses });
   await prisma.match.createMany({ data: matches });
-  await prisma.podium.createMany({ data: podiums });
   await prisma.auditLog.createMany({ data: logs });
 
-  for (const table of ["User", "Campus", "Match", "Podium", "AuditLog"]) {
+  for (const table of ["User", "Campus", "Match", "AuditLog"]) {
     const quoted = '"' + table + '"';
     await prisma.$executeRawUnsafe(
       `SELECT setval(pg_get_serial_sequence('${quoted}', 'id'), COALESCE((SELECT MAX("id") FROM ${quoted}), 1), true)`
@@ -95,7 +84,6 @@ async function main() {
     users: await prisma.user.count(),
     campuses: await prisma.campus.count(),
     matches: await prisma.match.count(),
-    podiums: await prisma.podium.count(),
     logs: await prisma.auditLog.count(),
   };
   console.log("[import] concluído:", counts);
@@ -103,7 +91,6 @@ async function main() {
     counts.users !== users.length ||
     counts.campuses !== campuses.length ||
     counts.matches !== matches.length ||
-    counts.podiums !== podiums.length ||
     counts.logs !== logs.length
   ) {
     throw new Error("contagem divergente após a importação");

@@ -4,6 +4,7 @@ import * as dashboard from "../controllers/admin/dashboard.controller.js";
 import * as campuses from "../controllers/admin/campus.controller.js";
 import * as matches from "../controllers/admin/match.controller.js";
 import * as results from "../controllers/admin/result.controller.js";
+import * as gallery from "../controllers/admin/gallery.controller.js";
 import * as users from "../controllers/admin/user.controller.js";
 import * as auditLogs from "../controllers/admin/audit.controller.js";
 import { requireAdmin } from "../middlewares/auth.js";
@@ -26,9 +27,10 @@ adminRouter.get("/standings/:id", asyncHandler(results.standingsIndex));
 adminRouter.put("/standings/:id", asyncHandler(results.setStanding));
 
 adminRouter.get("/results", asyncHandler(results.results));
-adminRouter.get("/podiums", asyncHandler(results.podiumsIndex));
-adminRouter.post("/podiums", asyncHandler(results.createPodium));
-adminRouter.delete("/podiums/:id", asyncHandler(results.destroyPodium));
+
+adminRouter.get("/gallery", asyncHandler(gallery.index));
+adminRouter.post("/gallery", asyncHandler(gallery.create));
+adminRouter.delete("/gallery/:id", asyncHandler(gallery.destroy));
 
 adminRouter.get("/logs", requireAdmin, asyncHandler(auditLogs.index));
 

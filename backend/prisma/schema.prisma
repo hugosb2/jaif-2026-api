@@ -36,7 +36,6 @@ model Campus {
   bronze    Int      @default(0)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  podiums   Podium[]
 
   @@index([name])
 }
@@ -59,19 +58,18 @@ model Match {
   @@index([day, time])
 }
 
-model Podium {
+model GalleryImage {
   id          Int      @id @default(autoincrement())
-  modality    String
-  modalityKey String
-  position    Int
-  campusId    Int
-  members     String?
-  campus      Campus   @relation(fields: [campusId], references: [id], onDelete: Cascade)
+  title       String
+  caption     String?
+  mimeType    String   @default("image/jpeg")
+  dataUrl     String
+  width       Int?
+  height      Int?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  @@unique([modalityKey, position])
-  @@index([modality])
+  @@index([createdAt])
 }
 
 model AuditLog {

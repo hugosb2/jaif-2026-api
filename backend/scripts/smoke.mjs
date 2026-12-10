@@ -46,7 +46,7 @@ const campuses0 = await call("GET", "/api/public/campuses", undefined, { auth: f
 check("público: 12 campi", campuses0.status === 200 && campuses0.data.campuses.length >= 1, campuses0);
 
 const results0 = await call("GET", "/api/public/results", undefined, { auth: false });
-check("público: results", results0.status === 200 && Array.isArray(results0.data.standings) && Array.isArray(results0.data.podiums), results0);
+check("público: results", results0.status === 200 && Array.isArray(results0.data.standings) && results0.data.podiums === undefined, results0);
 
 check("sem sessão: 401", (await call("GET", "/api/auth/me", undefined, { auth: false })).status === 401);
 check("senha errada: 401", (await call("POST", "/api/auth/login", { email: EMAIL, password: "senha-errada" }, { auth: false })).status === 401);
@@ -75,7 +75,7 @@ const campusId = createdCampus.data?.campus?.id;
 check("campus duplicado: 409", (await call("POST", "/api/admin/campuses", { name: campusName, status: "pending" })).status === 409);
 
 const matchBody = {
-  day: "09/12",
+  day: "10/12",
   time: "08:30",
   sport: "Futsal",
   phase: "Grupo A",
@@ -95,8 +95,8 @@ check("partida atualizada", patched.status === 200 && patched.data.match.scoreA 
 const publicSchedule = await call("GET", "/api/public/schedule", undefined, { auth: false });
 check("programação pública atualizada", publicSchedule.data.matches.some((m) => m.id === matchId), publicSchedule.data.matches.length);
 
-// Pódio e quadro de medalhas saem do placar: uma prova só tem pódio depois que
-// a final é registrada, e os nomes das equipes são salvos sobre ele.
+// Quadro de medalhas sai do placar: a prova só distribui medalha depois que a
+// final é registrada. A galeria é alimentada pelo painel, com a imagem embutida.
 const podiumTeams = ["Guanambi", "Itapetinga"];
 const officialCampuses = (await call("GET", "/api/public/campuses", undefined, { auth: false })).data.campuses;
 const campusByTeam = new Map(
@@ -114,32 +114,39 @@ const finalMatch = await call("POST", "/api/admin/matches", {
 });
 const finalId = finalMatch.data?.match?.id;
 check("final agendada", finalMatch.status === 201, finalMatch);
-check("equipe antes do pódio: 400", (await call("POST", "/api/admin/podiums", { modality: zapped, campusId: campusByTeam.get(podiumTeams[0]), members: ["Aluno Teste"] })).status === 400);
 
 const finalScore = await call("PATCH", "/api/admin/matches/" + finalId, { status: "finished", scoreA: 2, scoreB: 1 });
 check("final com placar", finalScore.status === 200, finalScore);
 const publicResults = await call("GET", "/api/public/results", undefined, { auth: false });
-const podiumGroup = publicResults.data.podiums.find((item) => item.label === zapped);
-check("pódio do placar", podiumGroup && podiumGroup.source === "placar" && podiumGroup.places[0]?.campus === podiumTeams[0] && podiumGroup.places[1]?.campus === podiumTeams[1], podiumGroup);
-const championBefore = publicResults.data.standings.find((row) => row.campus === podiumTeams[0]);
-const podiumGold = publicResults.data.podiums.filter((item) => item.places[0]?.campus === podiumTeams[0]).length;
-check("medalhas do pódio", championBefore && championBefore.gold === podiumGold, { championBefore, podiumGold });
-
-const podium = await call("POST", "/api/admin/podiums", { modality: zapped, campusId: campusByTeam.get(podiumTeams[1]), members: ["Aluno Teste", "Aluna Teste"] });
-check("equipe do vice salva", podium.status === 201 && podium.data.podium.campusId === campusByTeam.get(podiumTeams[1]), podium);
-const publicPodiums = await call("GET", "/api/public/results", undefined, { auth: false });
-const namedGroup = publicPodiums.data.podiums.find((item) => item.label === zapped);
-check("equipe publicada", namedGroup && namedGroup.places.some((place) => place.campus === podiumTeams[1] && place.members.length === 2 && place.members[0] === "Aluno Teste"), namedGroup);
-const podiumAgain = await call("POST", "/api/admin/podiums", { modality: zapped, campusId: campusByTeam.get(podiumTeams[1]), members: ["Aluno Dois"] });
-check("equipe substituída", podiumAgain.status === 200 && podiumAgain.data.podium.members === "Aluno Dois", podiumAgain);
-check("equipe de campus fora do pódio: 400", (await call("POST", "/api/admin/podiums", { modality: zapped, campusId, members: ["Aluno Teste"] })).status === 400);
-check("quadro não editável à mão: 409", (await call("PUT", "/api/admin/standings/" + campusId, { gold: 1, silver: 0, bronze: 2 })).status === 409);
+check("resultado sem bloco de pódio", publicResults.data.podiums === undefined, Object.keys(publicResults.data));
+const champion = publicResults.data.standings.find((row) => row.campus === podiumTeams[0]);
+check("medalha de ouro pelo placar", champion && champion.gold >= 1, champion);
+check("quadro não editável à mão: 409", (await call("PUT", "/api/admin/standings/" + campusByTeam.get(podiumTeams[0]), { gold: 1, silver: 0, bronze: 2 })).status === 409);
 
 const resultsAdmin = await call("GET", "/api/admin/results");
-check("admin: results", resultsAdmin.status === 200 && resultsAdmin.data.podiums.some((item) => item.label === zapped && item.source === "placar"), resultsAdmin.data?.podiums?.map((item) => item.label));
+check("admin: results", resultsAdmin.status === 200 && Array.isArray(resultsAdmin.data.standings) && resultsAdmin.data.standings.some((row) => row.campus === podiumTeams[0] && row.gold >= 1), resultsAdmin.data?.standings);
 const detail = await call("GET", "/api/admin/standings/" + campusByTeam.get(podiumTeams[0]));
-check("detalhe da delegação", detail.status === 200 && detail.data.standing.gold >= 1 && detail.data.standing.medals.some((item) => item.modality === zapped), detail.data);
-check("equipe removida", (await call("DELETE", "/api/admin/podiums/" + podiumAgain.data.podium.id)).status === 204);
+check("detalhe da delegação", detail.status === 200 && detail.data.standing.gold >= 1, detail.data);
+
+// Galeria: publica com a imagem embutida, lista no público e remove.
+const PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+const galleryTitle = "Foto " + Date.now();
+const createdImage = await call("POST", "/api/admin/gallery", {
+  title: galleryTitle,
+  caption: "Teste automático",
+  image: "data:image/png;base64," + PNG,
+  width: 1,
+  height: 1,
+});
+check("galeria: imagem criada", createdImage.status === 201 && createdImage.data.image.title === galleryTitle, createdImage);
+const galleryPublic = await call("GET", "/api/public/gallery", undefined, { auth: false });
+check("galeria pública", galleryPublic.status === 200 && galleryPublic.data.images.some((item) => item.title === galleryTitle && item.dataUrl.startsWith("data:image/png;base64,")), galleryPublic.status);
+const galleryAdmin = await call("GET", "/api/admin/gallery");
+check("galeria do painel", galleryAdmin.status === 200 && galleryAdmin.data.images.some((item) => item.title === galleryTitle), galleryAdmin.status);
+check("galeria: imagem inválida 400", (await call("POST", "/api/admin/gallery", { title: "Sem imagem", image: "nao-e-imagem" })).status === 400);
+check("galeria: título curto 400", (await call("POST", "/api/admin/gallery", { title: "a", image: "data:image/png;base64," + PNG })).status === 400);
+check("galeria: imagem removida", (await call("DELETE", "/api/admin/gallery/" + createdImage.data.image.id)).status === 204);
+check("galeria: remoção inexistente 404", (await call("DELETE", "/api/admin/gallery/" + createdImage.data.image.id)).status === 404);
 check("final removida", (await call("DELETE", "/api/admin/matches/" + finalId)).status === 204);
 
 check("partida removida", (await call("DELETE", "/api/admin/matches/" + matchId)).status === 204);
