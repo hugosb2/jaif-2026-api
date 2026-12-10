@@ -26,15 +26,22 @@ function played(match) {
   );
 }
 
+// WO: a equipe que não se apresentou perde a partida; o placar numérico não vale.
+function walkover(match) {
+  return (match.woA === true || match.woB === true) && match.status === "finished";
+}
+
 function decided(match) {
-  return played(match) && match.scoreA !== match.scoreB;
+  return walkover(match) || (played(match) && match.scoreA !== match.scoreB);
 }
 
 function crowned(match) {
+  if (walkover(match)) return match.woA ? match.teamB : match.teamA;
   return match.scoreA > match.scoreB ? match.teamA : match.teamB;
 }
 
 function runnerUp(match) {
+  if (walkover(match)) return match.woA ? match.teamA : match.teamB;
   return match.scoreA > match.scoreB ? match.teamB : match.teamA;
 }
 
@@ -53,6 +60,18 @@ function standingsOf(matches) {
     return table.get(campus);
   };
   for (const match of matches) {
+    if (walkover(match)) {
+      const home = row(match.teamA);
+      const away = row(match.teamB);
+      if (match.woA) {
+        away.wins += 1;
+        home.losses += 1;
+      } else {
+        home.wins += 1;
+        away.losses += 1;
+      }
+      continue;
+    }
     if (!played(match)) continue;
     const home = row(match.teamA);
     const away = row(match.teamB);

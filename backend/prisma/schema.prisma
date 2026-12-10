@@ -4,7 +4,7 @@ generator client {
 }
 
 // Banco local em SQLite: sem servidor para instalar e o arquivo fica em
-// backend/data/jaif.db (o caminho é relativo a backend/prisma/).
+// backend/data/jaif.db (o caminho Ã© relativo a backend/prisma/).
 datasource db {
   provider = "sqlite"
   url      = env("DATABASE_URL")
@@ -52,6 +52,8 @@ model Match {
   status    String   @default("scheduled")
   scoreA    Int?
   scoreB    Int?
+  woA       Boolean  @default(false)
+  woB       Boolean  @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -96,3 +98,4 @@ model Setting {
   value     String
   updatedAt DateTime @updatedAt
 }
+

@@ -1,4 +1,4 @@
-﻿// Restaura as partidas exatamente como estão no snapshot JSON (inclusive
+// Restaura as partidas exatamente como estão no snapshot JSON (inclusive
 // placares e status). Usado como rollback caso a reconciliação dê errado.
 //
 // Uso: npm run db:restore                      (snapshot mais recente)
@@ -31,7 +31,7 @@ try {
   const matches = data.matches ?? [];
   if (matches.length === 0) throw new Error("snapshot vazio: " + file);
 
-  const scored = matches.filter((match) => match.scoreA !== null || match.scoreB !== null);
+  const scored = matches.filter((match) => match.scoreA !== null || match.scoreB !== null || match.woA || match.woB);
   const required = ["day", "time", "sport", "teamA", "teamB", "venue"];
   for (const match of matches) {
     for (const field of required) {
@@ -48,7 +48,8 @@ try {
   );
   console.log("[restore] placares no snapshot: " + scored.length);
   for (const match of scored) {
-    console.log("  " + match.day + " " + match.time + " " + match.sport + ": " + match.teamA + " " + match.scoreA + "x" + match.scoreB + " " + match.teamB + " [" + match.status + "]");
+    const placar = match.woA || match.woB ? "WO" : match.scoreA + "x" + match.scoreB;
+    console.log("  " + match.day + " " + match.time + " " + match.sport + ": " + match.teamA + " " + placar + " " + match.teamB + " [" + match.status + "]");
   }
 
   if (!dryRun) {
@@ -66,6 +67,8 @@ try {
           status: match.status ?? "scheduled",
           scoreA: match.scoreA ?? null,
           scoreB: match.scoreB ?? null,
+          woA: match.woA === true,
+          woB: match.woB === true,
         },
       });
     }

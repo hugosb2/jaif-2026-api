@@ -1,4 +1,4 @@
-﻿// Reconcilia o banco com a programaÃ§Ã£o oficial (official-schedule.mjs) SEM
+// Reconcilia o banco com a programaÃ§Ã£o oficial (official-schedule.mjs) SEM
 // apagar o que jÃ¡ foi lanÃ§ado:
 //   - partida oficial que jÃ¡ existe (dia + horÃ¡rio + modalidade + equipes) Ã©
 //     mantida, sÃ³ atualizando fase e local â€” placar e status ficam intactos;
@@ -55,9 +55,9 @@ function loadSnapshotScores() {
       try {
         const data = JSON.parse(readFileSync(new URL(name, new URL(dir, import.meta.url)), "utf8"));
         for (const match of data.matches ?? []) {
-          if (match.scoreA === null && match.scoreB === null) continue;
+          if (match.scoreA === null && match.scoreB === null && !match.woA && !match.woB) continue;
           const key = matchKey(match);
-          if (!map.has(key)) map.set(key, { scoreA: match.scoreA, scoreB: match.scoreB, status: match.status });
+          if (!map.has(key)) map.set(key, { scoreA: match.scoreA, scoreB: match.scoreB, status: match.status, woA: match.woA === true, woB: match.woB === true });
         }
       } catch {
         continue;
@@ -127,6 +127,8 @@ try {
           status: fromSnapshot?.status ?? "scheduled",
           scoreA: fromSnapshot?.scoreA ?? null,
           scoreB: fromSnapshot?.scoreB ?? null,
+          woA: fromSnapshot?.woA === true,
+          woB: fromSnapshot?.woB === true,
         },
       });
       if (fromSnapshot) restoredFromSnapshot += 1;
@@ -140,7 +142,7 @@ try {
       const saved = snapshot.get(key);
       if (!dryRun) await prisma.match.update({
         where: { id: current.id },
-        data: { scoreA: saved.scoreA, scoreB: saved.scoreB, status: saved.status ?? "finished" },
+        data: { scoreA: saved.scoreA, scoreB: saved.scoreB, status: saved.status ?? "finished", woA: saved.woA === true, woB: saved.woB === true },
       });
       restoredFromSnapshot += 1;
     }

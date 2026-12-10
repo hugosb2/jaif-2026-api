@@ -1,4 +1,4 @@
-﻿// Quadro de medalhas: pode ser automático (calculado pelo placar) ou manual
+// Quadro de medalhas: pode ser automático (calculado pelo placar) ou manual
 // (números digitados no painel e guardados na própria delegação).
 import * as CampusModel from "../models/campus.model.js";
 import * as MatchModel from "../models/match.model.js";

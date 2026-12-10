@@ -1,4 +1,4 @@
-﻿// Grava um snapshot das partidas em scripts/backups/ (versionado no git).
+// Grava um snapshot das partidas em scripts/backups/ (versionado no git).
 //
 // Uso: npm run db:snapshot
 //      npm run db:snapshot -- --from-api https://api.jaif2026.com.br/api/public/schedule
@@ -12,7 +12,7 @@ const args = process.argv.slice(2);
 const apiIndex = args.indexOf("--from-api");
 const api = apiIndex >= 0 ? args[apiIndex + 1] : "";
 
-const FIELDS = ["id", "day", "time", "sport", "phase", "teamA", "teamB", "venue", "status", "scoreA", "scoreB"];
+const FIELDS = ["id", "day", "time", "sport", "phase", "teamA", "teamB", "venue", "status", "scoreA", "scoreB", "woA", "woB"];
 
 async function fromApi(url) {
   const response = await fetch(url);
@@ -44,7 +44,7 @@ try {
     "utf8"
   );
 
-  const scored = matches.filter((match) => match.scoreA !== null || match.scoreB !== null);
+  const scored = matches.filter((match) => match.scoreA !== null || match.scoreB !== null || match.woA || match.woB);
   console.log("[snapshot] " + matches.length + " partida(s) de " + (api || "banco local"));
   console.log("[snapshot] placares: " + scored.length);
   for (const match of scored) {

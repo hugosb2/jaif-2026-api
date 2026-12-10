@@ -1,4 +1,4 @@
-﻿import { Router } from "express";
+import { Router } from "express";
 import { asyncHandler } from "../utils/http.js";
 import * as dashboard from "../controllers/admin/dashboard.controller.js";
 import * as campuses from "../controllers/admin/campus.controller.js";

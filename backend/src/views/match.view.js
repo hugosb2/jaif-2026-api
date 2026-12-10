@@ -15,6 +15,8 @@ export function matchView(match) {
     status: match.status,
     scoreA: match.scoreA,
     scoreB: match.scoreB,
+    woA: match.woA === true,
+    woB: match.woB === true,
     createdAt: iso(match.createdAt),
     updatedAt: iso(match.updatedAt),
   };

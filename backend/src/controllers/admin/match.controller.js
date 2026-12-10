@@ -5,7 +5,7 @@ import { recordAudit } from "../../services/audit.js";
 
 const DAYS = ["09/12", "10/12", "11/12"];
 const MATCH_STATUS = ["scheduled", "live", "finished", "cancelled"];
-const AUDIT_FIELDS = ["day", "time", "sport", "phase", "teamA", "teamB", "venue", "status", "scoreA", "scoreB"];
+const AUDIT_FIELDS = ["day", "time", "sport", "phase", "teamA", "teamB", "venue", "status", "scoreA", "scoreB", "woA", "woB"];
 
 function changedFields(existing, values) {
   return Object.fromEntries(
@@ -20,6 +20,16 @@ function matchLabel(match) {
   return `${match.teamA} × ${match.teamB} (${match.sport})`;
 }
 
+// O placar aceita número, vazio ou "WO". Nada entra no banco antes da regra de
+// WO abaixo, que zera os números e marca a equipe ausente.
+function textScore(value) {
+  if (value === null || value === undefined) return null;
+  const text = String(value).trim().toUpperCase().replace(/[.\s/]/g, "");
+  if (text === "") return null;
+  if (text === "WO") return 1;
+  return value;
+}
+
 function matchValues(body, existing) {
   const merged = {
     day: body.day !== undefined ? body.day : existing?.day,
@@ -30,8 +40,10 @@ function matchValues(body, existing) {
     teamB: body.teamB !== undefined ? body.teamB : existing?.teamB,
     venue: body.venue !== undefined ? body.venue : existing?.venue,
     status: body.status !== undefined ? body.status : existing?.status,
-    scoreA: body.scoreA !== undefined ? body.scoreA : existing?.scoreA ?? null,
-    scoreB: body.scoreB !== undefined ? body.scoreB : existing?.scoreB ?? null,
+    scoreA: body.scoreA !== undefined ? textScore(body.scoreA) : existing?.scoreA ?? null,
+    scoreB: body.scoreB !== undefined ? textScore(body.scoreB) : existing?.scoreB ?? null,
+    woA: body.woA !== undefined ? body.woA : existing?.woA ?? false,
+    woB: body.woB !== undefined ? body.woB : existing?.woB ?? false,
   };
   const details = [];
   const day = oneOf(merged.day, DAYS, "Dia da partida", details);
@@ -42,10 +54,32 @@ function matchValues(body, existing) {
   const teamB = trimmed(merged.teamB, "Equipe B", details, { min: 2, max: 60 });
   const venue = trimmed(merged.venue, "Local", details, { min: 2, max: 80 });
   const status = oneOf(merged.status, MATCH_STATUS, "Situação da partida", details);
-  const scoreA = integerField(merged.scoreA, "Placar da equipe A", details, { min: 0, max: 999, nullable: true });
-  const scoreB = integerField(merged.scoreB, "Placar da equipe B", details, { min: 0, max: 999, nullable: true });
+  let woA = merged.woA === true;
+  let woB = merged.woB === true;
+  let finalStatus = status;
+
+  // WO: uma das equipes não se apresentou. O placar numérico não se aplica, a
+  // partida vale vitória para a outra equipe e já entra como encerrada.
+  if (woA && woB) {
+    details.push("Apenas uma equipe pode constar como WO.");
+  }
+  if (woA || woB) {
+    merged.scoreA = null;
+    merged.scoreB = null;
+  }
+  let scoreA = integerField(merged.scoreA, "Placar da equipe A", details, { min: 0, max: 999, nullable: true });
+  let scoreB = integerField(merged.scoreB, "Placar da equipe B", details, { min: 0, max: 999, nullable: true });
+
+  if (woA || woB) {
+    scoreA = null;
+    scoreB = null;
+    if (finalStatus === "scheduled") finalStatus = "finished";
+  } else if (scoreA !== null && scoreB !== null) {
+    woA = false;
+    woB = false;
+  }
   ensureValid(details);
-  return { day, time, sport, phase, teamA, teamB, venue, status, scoreA, scoreB };
+  return { day, time, sport, phase, teamA, teamB, venue, status: finalStatus, scoreA, scoreB, woA, woB };
 }
 
 export async function index(req, res) {

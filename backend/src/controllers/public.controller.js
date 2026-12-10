@@ -1,4 +1,4 @@
-﻿import * as CampusModel from "../models/campus.model.js";
+import * as CampusModel from "../models/campus.model.js";
 import * as GalleryModel from "../models/gallery.model.js";
 import * as MatchModel from "../models/match.model.js";
 import { currentMedals } from "../services/medals.js";

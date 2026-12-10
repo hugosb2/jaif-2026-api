@@ -1,4 +1,4 @@
-﻿import * as CampusModel from "../../models/campus.model.js";
+import * as CampusModel from "../../models/campus.model.js";
 import { ApiError, parseId } from "../../utils/http.js";
 import { adminCampus, standingDetail } from "../../views/campus.view.js";
 import { currentMedals, medalsMode, saveMode } from "../../services/medals.js";

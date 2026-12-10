@@ -1,4 +1,4 @@
-﻿import { prisma } from "../db/prisma.js";
+import { prisma } from "../db/prisma.js";
 
 export async function get(key) {
   const row = await prisma.setting.findUnique({ where: { key } });

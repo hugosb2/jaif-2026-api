@@ -1,4 +1,4 @@
-﻿# Deploy da tabela oficial (JAIF 2026)
+# Deploy da tabela oficial (JAIF 2026)
 
 Este guia atualiza a API e o site no servidor (`/var/www/jaif`) e repopula a
 programaÃ§Ã£o com a tabela oficial de 93 jogos, **sem apagar placares jÃ¡ lanÃ§ados**.
@@ -136,6 +136,19 @@ Em **Resultados → Medalhas** existe agora um seletor `Automático / Manual`:
 A escolha fica gravada na tabela `Setting` (chave `medals.mode`), criada pela
 migração `add_setting` — por isso o `npx prisma migrate deploy` do passo 3 é
 obrigatório antes de usar o painel.
+
+## Placar WO
+
+Em **Resultados → Placares** o campo de placar aceita número **ou** `WO`:
+
+- digite `WO` no placar da equipe que **não se apresentou** e deixe o outro em
+  branco; a vitória vai para a equipe presente, a partida entra como **Encerrada**
+  e o site mostra `WO` no lugar do placar;
+- no quadro de medalhas o WO conta como vitória para quem se apresentou;
+- a API recusa WO nas duas equipes (400).
+
+Os campos novos `woA`/`woB` vêm da migração `add_match_wo`, então o
+`npx prisma migrate deploy` do passo 3 precisa rodar de novo.
 
 ## Backup e restauração das partidas
 
