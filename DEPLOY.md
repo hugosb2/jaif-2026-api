@@ -33,7 +33,7 @@ cp data/jaif.db "data/jaif.db.bak-$(date +%F-%H%M)"
 ```bash
 cd /var/www/jaif/api
 git pull
-npm ci
+npm ci --include=dev
 npx prisma migrate deploy
 ```
 
@@ -88,6 +88,13 @@ VITE_API_BASE_URL=https://api.jaif2026.com.br/api npm run build
 
 A variável é obrigatória: sem ela o site chama `/api` no domínio principal e
 fica sem dados.
+
+Antes de rebuildar, confirme de onde o nginx serve o site (o `dist` precisa ser
+este mesmo):
+
+```bash
+grep -rn "root " /etc/nginx/sites-enabled/ | grep -i jaif
+```
 
 ## 7. Reiniciar e verificar
 
