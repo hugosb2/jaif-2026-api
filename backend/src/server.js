@@ -10,8 +10,8 @@ const app = createApp({ staticDir });
 await initDb();
 const bootstrap = await ensureBootstrapAdmin();
 
-const server = app.listen(config.port, () => {
-  console.log("[api] JAIF 2026 ouvindo em http://localhost:" + config.port);
+const server = app.listen(config.port, "127.0.0.1", () => {
+    console.log("[api] JAIF 2026 ouvindo em http://localhost:" + config.port);
   console.log("[api] banco conectado (" + (config.isSqlite ? "SQLite" : "PostgreSQL") + ")");
   if (bootstrap) {
     console.log("[api] administrador inicial criado: " + bootstrap.email);
