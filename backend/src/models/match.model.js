@@ -1,6 +1,6 @@
 import { prisma } from "../db/prisma.js";
 
-const DAY_ORDER = { "10/12": 0, "11/12": 1 };
+const DAY_ORDER = { "09/12": 0, "10/12": 1, "11/12": 2 };
 
 export function compareMatches(a, b) {
   const dayDelta = (DAY_ORDER[a.day] ?? 9) - (DAY_ORDER[b.day] ?? 9);

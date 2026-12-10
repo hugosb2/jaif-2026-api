@@ -3,7 +3,7 @@ import { matchView } from "../../views/match.view.js";
 import { ApiError, ensureValid, integerField, oneOf, parseId, readBody, timeField, trimmed } from "../../utils/http.js";
 import { recordAudit } from "../../services/audit.js";
 
-const DAYS = ["10/12", "11/12"];
+const DAYS = ["09/12", "10/12", "11/12"];
 const MATCH_STATUS = ["scheduled", "live", "finished", "cancelled"];
 const AUDIT_FIELDS = ["day", "time", "sport", "phase", "teamA", "teamB", "venue", "status", "scoreA", "scoreB"];
 
