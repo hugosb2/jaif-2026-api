@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-10T13:16:52.130Z",
+  "capturedAt": "2026-12-10T13:46:46.050Z",
   "source": "https://api.jaif2026.com.br/api/public/schedule",
   "total": 93,
   "matches": [
@@ -103,9 +103,9 @@
       "teamA": "Uruçuca",
       "teamB": "Santa Inês",
       "venue": "Praça da Lagoa",
-      "status": "scheduled",
-      "scoreA": null,
-      "scoreB": null
+      "status": "finished",
+      "scoreA": 2,
+      "scoreB": 0
     },
     {
       "id": 103,
@@ -116,9 +116,9 @@
       "teamA": "Teixeira de Freitas",
       "teamB": "Catu",
       "venue": "Ginásio Poliesportivo de Itapetinga",
-      "status": "scheduled",
-      "scoreA": null,
-      "scoreB": null
+      "status": "finished",
+      "scoreA": 2,
+      "scoreB": 0
     },
     {
       "id": 104,
@@ -220,9 +220,9 @@
       "teamA": "Senhor do Bonfim",
       "teamB": "Alagoinhas",
       "venue": "Ginásio Poliesportivo de Itapetinga",
-      "status": "scheduled",
-      "scoreA": null,
-      "scoreB": null
+      "status": "finished",
+      "scoreA": 9,
+      "scoreB": 2
     },
     {
       "id": 15,
@@ -272,9 +272,9 @@
       "teamA": "Senhor do Bonfim",
       "teamB": "Serrinha",
       "venue": "Centro Social Urbano (CSU)",
-      "status": "scheduled",
-      "scoreA": null,
-      "scoreB": null
+      "status": "finished",
+      "scoreA": 2,
+      "scoreB": 0
     },
     {
       "id": 16,
@@ -285,9 +285,9 @@
       "teamA": "Bom Jesus da Lapa",
       "teamB": "Guanambi",
       "venue": "Colégio Estadual Alfredo Dutra",
-      "status": "scheduled",
-      "scoreA": null,
-      "scoreB": null
+      "status": "finished",
+      "scoreA": 2,
+      "scoreB": 11
     },
     {
       "id": 17,
@@ -321,7 +321,7 @@
       "time": "10:10",
       "sport": "Basquete 3x3 Masculino",
       "phase": "Chave A · 2ª rodada",
-      "teamA": "Perdedor Jg 01",
+      "teamA": "Valença",
       "teamB": "Senhor do Bonfim",
       "venue": "Colégio Estadual Alfredo Dutra",
       "status": "scheduled",
@@ -337,9 +337,9 @@
       "teamA": "Guanambi",
       "teamB": "Itapetinga",
       "venue": "Centro Social Urbano (CSU)",
-      "status": "scheduled",
-      "scoreA": null,
-      "scoreB": null
+      "status": "live",
+      "scoreA": 9,
+      "scoreB": 6
     },
     {
       "id": 115,
@@ -347,7 +347,7 @@
       "time": "10:30",
       "sport": "Basquete 3x3 Masculino",
       "phase": "Chave B · 2ª rodada",
-      "teamA": "Perdedor Jg 02",
+      "teamA": "Bom Jesus da Lapa",
       "teamB": "Uruçuca",
       "venue": "Colégio Estadual Alfredo Dutra",
       "status": "scheduled",
@@ -373,7 +373,7 @@
       "time": "10:50",
       "sport": "Basquete 3x3 Masculino",
       "phase": "Chave A · 3ª rodada",
-      "teamA": "Vencedor Jg 01",
+      "teamA": "Catu",
       "teamB": "Senhor do Bonfim",
       "venue": "Colégio Estadual Alfredo Dutra",
       "status": "scheduled",
@@ -386,7 +386,7 @@
       "time": "11:10",
       "sport": "Basquete 3x3 Masculino",
       "phase": "Chave B · 3ª rodada",
-      "teamA": "Vencedor Jg 02",
+      "teamA": "Guanambi",
       "teamB": "Uruçuca",
       "venue": "Colégio Estadual Alfredo Dutra",
       "status": "scheduled",

@@ -143,6 +143,8 @@ O estado real das partidas foi fotografado em
 `backend/scripts/backups/matches-2026-12-10.json` (93 partidas, com placares e
 status). Ele é versionado, então chega junto no `git pull`.
 
+- `npm run db:snapshot -- --from-api https://api.jaif2026.com.br/api/public/schedule`
+  regrava o snapshot com o estado atual (sem `--from-api`, lê o banco local);
 - `npm run db:official` **usa esse snapshot como rede de segurança**: se o banco
   estiver vazio (ou uma migração recriar tudo), os placares voltam do snapshot.
 - Para voltar exatamente ao estado do snapshot:
@@ -153,3 +155,4 @@ npm run db:restore                # aplica (substitui as partidas pelo snapshot)
 ```
 
   Para um snapshot específico: `npm run db:restore -- scripts/backups/<arquivo>.json`.
+
