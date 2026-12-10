@@ -1,25 +1,24 @@
-import * as CampusModel from "../../models/campus.model.js";
-import * as MatchModel from "../../models/match.model.js";
-import { scoredMedals, scoredPlaces } from "../../services/scoring.js";
-import { adminCampus, standingDetail } from "../../views/campus.view.js";
+﻿import * as CampusModel from "../../models/campus.model.js";
 import { ApiError, parseId } from "../../utils/http.js";
+import { adminCampus, standingDetail } from "../../views/campus.view.js";
+import { currentMedals, medalsMode, saveMode } from "../../services/medals.js";
 
-// Quadro de medalhas calculado pelo placar, com o campus de cada colocação.
-async function computedMedals() {
-  const [campuses, matches] = await Promise.all([CampusModel.list(), MatchModel.list()]);
-  const idByName = {};
-  for (const campus of campuses) idByName[campus.name] = campus.id;
-  return scoredMedals(scoredPlaces(matches)).map((row) => ({
-    ...row,
-    campusId: idByName[row.campus] ?? null,
-  }));
+function parseMedal(value, label) {
+  const number = Number(value);
+  if (!Number.isInteger(number) || number < 0 || number > 999) {
+    throw new ApiError(400, "Valor de medalha inválido.", [
+      label + " precisa ser um número inteiro entre 0 e 999.",
+    ]);
+  }
+  return number;
 }
 
 export async function standingsIndex(req, res) {
   const id = parseId(req.params.id);
   const campus = await CampusModel.findById(id);
   if (!campus) throw new ApiError(404, "Delegação não encontrada.");
-  const medals = (await computedMedals()).filter((row) => row.campusId === campus.id);
+  const { rows } = await currentMedals();
+  const medals = rows.filter((row) => row.campusId === campus.id);
   const counter = { gold: 0, silver: 0, bronze: 0 };
   for (const row of medals) {
     counter.gold += row.gold;
@@ -29,19 +28,41 @@ export async function standingsIndex(req, res) {
   res.json({ standing: { ...standingDetail({ ...campus, ...counter }), medals } });
 }
 
-// O quadro de medalhas é derivado do placar; não há como editar números soltos.
+// Em modo automático o quadro vem do placar; em modo manual é editável.
 export async function setStanding(req, res) {
-  throw new ApiError(
-    409,
-    "O quadro de medalhas é calculado automaticamente pelo placar das partidas.",
-    ["Corrija o placar em Placares; ouro, prata e bronze são atualizados sozinhos."]
-  );
+  const mode = await medalsMode();
+  if (mode !== "manual") {
+    throw new ApiError(
+      409,
+      "O quadro de medalhas está em modo automático.",
+      ["Ative o modo manual em Resultados para digitar as medalhas."]
+    );
+  }
+  const id = parseId(req.params.id);
+  const campus = await CampusModel.findById(id);
+  if (!campus) throw new ApiError(404, "Delegação não encontrada.");
+
+  const gold = parseMedal(req.body?.gold, "Ouro");
+  const silver = parseMedal(req.body?.silver, "Prata");
+  const bronze = parseMedal(req.body?.bronze, "Bronze");
+  const updated = await CampusModel.setMedals(id, { gold, silver, bronze });
+  res.json({ campus: adminCampus(updated) });
+}
+
+export async function setMode(req, res) {
+  const mode = String(req.body?.mode ?? "");
+  if (mode !== "auto" && mode !== "manual") {
+    throw new ApiError(400, "Modo inválido.", ['Use "auto" ou "manual".']);
+  }
+  const saved = await saveMode(mode);
+  res.json({ mode: saved });
 }
 
 export async function results(req, res) {
-  const [campuses, medals] = await Promise.all([CampusModel.list(), computedMedals()]);
-  const byName = new Map(medals.map((row) => [row.campus, row]));
+  const [campuses, medals] = await Promise.all([CampusModel.list(), currentMedals()]);
+  const byName = new Map(medals.rows.map((row) => [row.campus, row]));
   res.json({
+    mode: medals.mode,
     campuses: campuses.map((campus) => {
       const row = byName.get(campus.name);
       return adminCampus({
@@ -51,6 +72,6 @@ export async function results(req, res) {
         bronze: row ? row.bronze : 0,
       });
     }),
-    standings: medals,
+    standings: medals.rows,
   });
 }

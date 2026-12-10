@@ -91,3 +91,8 @@ model AuditLog {
   @@index([userId, createdAt])
   @@index([userRole, createdAt])
 }
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

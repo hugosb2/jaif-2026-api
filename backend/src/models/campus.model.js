@@ -58,4 +58,9 @@ export async function standings() {
 
 export function count() {
   return prisma.campus.count();
+}export function setMedals(id, { gold, silver, bronze }) {
+  return prisma.campus.update({
+    where: { id },
+    data: { gold, silver, bronze },
+  });
 }

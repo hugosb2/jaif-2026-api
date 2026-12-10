@@ -1,4 +1,4 @@
-import { Router } from "express";
+﻿import { Router } from "express";
 import { asyncHandler } from "../utils/http.js";
 import * as dashboard from "../controllers/admin/dashboard.controller.js";
 import * as campuses from "../controllers/admin/campus.controller.js";
@@ -27,6 +27,7 @@ adminRouter.get("/standings/:id", asyncHandler(results.standingsIndex));
 adminRouter.put("/standings/:id", asyncHandler(results.setStanding));
 
 adminRouter.get("/results", asyncHandler(results.results));
+adminRouter.put("/results/mode", asyncHandler(results.setMode));
 
 adminRouter.get("/gallery", asyncHandler(gallery.index));
 adminRouter.post("/gallery", asyncHandler(gallery.create));
@@ -38,3 +39,4 @@ adminRouter.get("/users", requireAdmin, asyncHandler(users.index));
 adminRouter.post("/users", requireAdmin, asyncHandler(users.create));
 adminRouter.patch("/users/:id", requireAdmin, asyncHandler(users.update));
 adminRouter.delete("/users/:id", requireAdmin, asyncHandler(users.destroy));
+
