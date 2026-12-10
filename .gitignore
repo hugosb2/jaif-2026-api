@@ -22,6 +22,9 @@ npm-debug.log*
 # Material de recuperação/análise (não faz parte do projeto)
 _recuperado/
 
+# Repositório separado do site (jaif-2026-web)
+/frontend/
+
 # Sistema e editores
 .DS_Store
 Thumbs.db
