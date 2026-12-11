@@ -137,15 +137,44 @@ A escolha fica gravada na tabela `Setting` (chave `medals.mode`), criada pela
 migração `add_setting` — por isso o `npx prisma migrate deploy` do passo 3 é
 obrigatório antes de usar o painel.
 
+## Pódio manual (opcional)
+
+Em **Resultados → Pódio** o painel escolhe a origem do pódio das provas:
+
+- **Automático** (padrão): 1º, 2º e 3º vêm do placar. Se o placar não decide a
+  prova (final com WO duplo, empate sem desempate, xadrez), informe à mão **só
+  aquela prova** — o pódio manual da prova substitui o calculado, sem virar o
+  modo do resto do evento;
+- **Manual**: só vale o pódio digitado; a lista mostra o que falta informar.
+
+A escolha fica na tabela `Setting` (chave `podium.mode`) e o pódio digitado na
+tabela `PodiumEntry` — criada pela migração `add_podium_entry`. É o `npx prisma
+migrate deploy` do passo 3 que cria a tabela; sem ele a API sobe falhando em
+toda consulta de pódio.
+
+O pódio vai ao site em `GET /api/public/results` (`podiums`, `podiumMode`), com
+`source: "auto" | "manual"` em cada prova. Só aparecem as provas que já têm
+pódio — sem pódio, a seção não é exibida.
+
 ## Placar WO
 
-Em **Resultados → Placares** o campo de placar aceita número **ou** `WO`:
+O placar de cada equipe aceita número **ou** `WO` (no painel é o checkbox de WO
+de cada lado). O WO só vale depois que a partida está **Encerrada** — marcar WO
+e salvar sem encerrar só deixa o placar em branco.
 
-- digite `WO` no placar da equipe que **não se apresentou** e deixe o outro em
-  branco; a vitória vai para a equipe presente, a partida entra como **Encerrada**
-  e o site mostra `WO` no lugar do placar;
-- no quadro de medalhas o WO conta como vitória para quem se apresentou;
-- a API recusa WO nas duas equipes (400).
+- **Uma equipe ausente:** marque `WO` só nesse lado e deixe o placar da outra em
+  branco. A vitória vai para a equipe presente e o site mostra `WO` no lugar do
+  placar.
+- **Duas equipes ausentes (WO duplo):** marque `WO` nos dois lados e encerre a
+  partida. Ninguém vence — as duas equipes contam derrota na classificação,
+  sem tentos — e **a prova não distribui ouro, prata nem bronze** naquele momento.
+  Como não há campeão, o site mostra `WO` no centro do placar e, se for uma final,
+  fica sem medalha — para decidir à mão, informe o pódio manual daquela prova em
+  **Resultados → Pódio**.
+
+⚠️ O site ainda não desenha o `WO` duplo como "WO / WO": ele testa `woA || woB`
+e mostra um `WO` só. Funcionalmente o resultado está certo (está nos dados), mas
+a apresentação do placar precisa de ajuste no front (`hugosb2/jaif-2026-web`).
 
 Os campos novos `woA`/`woB` vêm da migração `add_match_wo`, então o
 `npx prisma migrate deploy` do passo 3 precisa rodar de novo.
@@ -158,6 +187,9 @@ status). Ele é versionado, então chega junto no `git pull`.
 
 - `npm run db:snapshot -- --from-api https://api.jaif2026.com.br/api/public/schedule`
   regrava o snapshot com o estado atual (sem `--from-api`, lê o banco local);
+- `npm run db:backup -- --dir /var/www/jaif/backups` grava o **banco inteiro** em
+  JSON (delegações, usuários sem senha, partidas, galeria, configurações, pódios
+  manuais e últimos 300 registros de auditoria). Só lê — use antes de migração;
 - `npm run db:official` **usa esse snapshot como rede de segurança**: se o banco
   estiver vazio (ou uma migração recriar tudo), os placares voltam do snapshot.
 - Para voltar exatamente ao estado do snapshot:

@@ -4,6 +4,7 @@ import * as dashboard from "../controllers/admin/dashboard.controller.js";
 import * as campuses from "../controllers/admin/campus.controller.js";
 import * as matches from "../controllers/admin/match.controller.js";
 import * as results from "../controllers/admin/result.controller.js";
+import * as podium from "../controllers/admin/podium.controller.js";
 import * as gallery from "../controllers/admin/gallery.controller.js";
 import * as users from "../controllers/admin/user.controller.js";
 import * as auditLogs from "../controllers/admin/audit.controller.js";
@@ -28,6 +29,13 @@ adminRouter.put("/standings/:id", asyncHandler(results.setStanding));
 
 adminRouter.get("/results", asyncHandler(results.results));
 adminRouter.put("/results/mode", asyncHandler(results.setMode));
+
+// Pódio: automático (calculado pelo placar) ou manual (informado aqui).
+adminRouter.get("/podiums", asyncHandler(podium.index));
+adminRouter.put("/podiums", asyncHandler(podium.setPlace));
+adminRouter.delete("/podiums", asyncHandler(podium.clear));
+adminRouter.put("/podiums/mode", asyncHandler(podium.setMode));
+adminRouter.put("/podiums/campus", asyncHandler(podium.setCampusPlaces));
 
 adminRouter.get("/gallery", asyncHandler(gallery.index));
 adminRouter.post("/gallery", asyncHandler(gallery.create));

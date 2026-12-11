@@ -58,11 +58,10 @@ function matchValues(body, existing) {
   let woB = merged.woB === true;
   let finalStatus = status;
 
-  // WO: uma das equipes não se apresentou. O placar numérico não se aplica, a
-  // partida vale vitória para a outra equipe e já entra como encerrada.
-  if (woA && woB) {
-    details.push("Apenas uma equipe pode constar como WO.");
-  }
+  // WO: uma das equipes não se apresentou. O placar numérico não se aplica e
+  // vale vitória para a outra equipe. Com as duas em WO ninguém vence: as duas
+  // perdem e a prova não distribui medalha (vide scoring.js). O WO só conta
+  // depois de encerrada, então marcar WO não muda o quadro sozinho.
   if (woA || woB) {
     merged.scoreA = null;
     merged.scoreB = null;
@@ -73,7 +72,8 @@ function matchValues(body, existing) {
   if (woA || woB) {
     scoreA = null;
     scoreB = null;
-    if (finalStatus === "scheduled") finalStatus = "finished";
+    // WO registrado sem encerrar a partida: o painel ainda está editando o placar.
+    if (finalStatus === "scheduled") finalStatus = "live";
   } else if (scoreA !== null && scoreB !== null) {
     woA = false;
     woB = false;

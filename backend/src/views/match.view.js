@@ -28,8 +28,13 @@ export function recentMatchView(match) {
     day: match.day,
     time: match.time,
     sport: match.sport,
+    phase: match.phase,
     teamA: match.teamA,
     teamB: match.teamB,
     status: match.status,
+    scoreA: match.scoreA,
+    scoreB: match.scoreB,
+    woA: match.woA === true,
+    woB: match.woB === true,
   };
 }

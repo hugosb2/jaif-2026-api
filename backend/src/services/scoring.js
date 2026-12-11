@@ -4,7 +4,8 @@
 // Quando a prova tem final (mata-mata), as colocações vêm dela: campeão, vice e
 // quem venceu a disputa de 3º lugar (ou parou na semifinal). Prova só com
 // rodadas de chave/única decide ouro, prata e bronze pela classificação. Prova
-// que o placar não decide (empates sem desempate, xadrez) não distribui medalha.
+// que o placar não decide (empates sem desempate, xadrez) não distribui medalha —
+// e o mesmo vale para a prova com uma partida de WO duplo (números 29-42).
 import { collator } from "../utils/text.js";
 
 const DRAW_SPORT = /xadrez/i;
@@ -31,17 +32,23 @@ function walkover(match) {
   return (match.woA === true || match.woB === true) && match.status === "finished";
 }
 
+// WO duplo: nenhuma das equipes se apresentou. A partida não vale vitória para
+// ninguém — as duas ficam com derrota, sem tentos, e não decide colocação.
+function doubleWalkover(match) {
+  return walkover(match) && match.woA === true && match.woB === true;
+}
+
 function decided(match) {
-  return walkover(match) || (played(match) && match.scoreA !== match.scoreB);
+  return (walkover(match) && !doubleWalkover(match)) || (played(match) && match.scoreA !== match.scoreB);
 }
 
 function crowned(match) {
-  if (walkover(match)) return match.woA ? match.teamB : match.teamA;
+  if (match.woA) return match.teamB;
   return match.scoreA > match.scoreB ? match.teamA : match.teamB;
 }
 
 function runnerUp(match) {
-  if (walkover(match)) return match.woA ? match.teamA : match.teamB;
+  if (match.woA) return match.teamA;
   return match.scoreA > match.scoreB ? match.teamB : match.teamA;
 }
 
@@ -63,7 +70,10 @@ function standingsOf(matches) {
     if (walkover(match)) {
       const home = row(match.teamA);
       const away = row(match.teamB);
-      if (match.woA) {
+      if (doubleWalkover(match)) {
+        home.losses += 1;
+        away.losses += 1;
+      } else if (match.woA) {
         away.wins += 1;
         home.losses += 1;
       } else {
@@ -111,6 +121,9 @@ function leagueRanking(matches) {
 
 // Colocações (1º, 2º e 3º) de uma prova a partir das partidas.
 export function placesOfSport(sport, matches) {
+  // WO duplo não distribui medalha: sem campeão, a prova fica sem pódio (mesmo
+  // que parciais anteriores existam).
+  if (matches.some(doubleWalkover)) return null;
   const teams = [...new Set(matches.flatMap((match) => [match.teamA, match.teamB]))];
   if (teams.length < 2) return null;
   const final = matches.find((match) => roundOf(match.phase) === "final" && decided(match));

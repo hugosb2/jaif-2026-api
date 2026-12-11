@@ -99,3 +99,17 @@ model Setting {
   updatedAt DateTime @updatedAt
 }
 
+// Pódio digitado pela organização: só as colocações que o placar não decide
+// (final com WO duplo, empate sem desempate, xadrez) ou as provas em que o modo
+// manual está ligado. Uma linha por (modalidade, colocação, equipe).
+model PodiumEntry {
+  id        Int      @id @default(autoincrement())
+  sport     String
+  position  Int
+  campus    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sport])
+}
+

@@ -48,7 +48,7 @@ try {
   );
   console.log("[restore] placares no snapshot: " + scored.length);
   for (const match of scored) {
-    const placar = match.woA || match.woB ? "WO" : match.scoreA + "x" + match.scoreB;
+    const placar = match.woA && match.woB ? "WO duplo" : match.woA || match.woB ? "WO" : match.scoreA + "x" + match.scoreB;
     console.log("  " + match.day + " " + match.time + " " + match.sport + ": " + match.teamA + " " + placar + " " + match.teamB + " [" + match.status + "]");
   }
 
@@ -67,6 +67,8 @@ try {
           status: match.status ?? "scheduled",
           scoreA: match.scoreA ?? null,
           scoreB: match.scoreB ?? null,
+          // WO duplo (as duas equipes ausentes) é válido: as duas perdem e a
+          // prova não distribui medalha. Vide src/services/scoring.js.
           woA: match.woA === true,
           woB: match.woB === true,
         },

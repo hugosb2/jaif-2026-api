@@ -46,7 +46,15 @@ const campuses0 = await call("GET", "/api/public/campuses", undefined, { auth: f
 check("público: 12 campi", campuses0.status === 200 && campuses0.data.campuses.length >= 1, campuses0);
 
 const results0 = await call("GET", "/api/public/results", undefined, { auth: false });
-check("público: results", results0.status === 200 && Array.isArray(results0.data.standings) && results0.data.podiums === undefined, results0);
+check(
+  "público: results",
+  results0.status === 200 &&
+    Array.isArray(results0.data.standings) &&
+    ["auto", "manual"].includes(results0.data.podiumMode) &&
+    Array.isArray(results0.data.podiums) &&
+    results0.data.podiums.every((item) => typeof item.sport === "string" && Array.isArray(item.places) && item.places.length > 0),
+  results0,
+);
 
 check("sem sessão: 401", (await call("GET", "/api/auth/me", undefined, { auth: false })).status === 401);
 check("senha errada: 401", (await call("POST", "/api/auth/login", { email: EMAIL, password: "senha-errada" }, { auth: false })).status === 401);
@@ -118,10 +126,24 @@ check("final agendada", finalMatch.status === 201, finalMatch);
 const finalScore = await call("PATCH", "/api/admin/matches/" + finalId, { status: "finished", scoreA: 2, scoreB: 1 });
 check("final com placar", finalScore.status === 200, finalScore);
 const publicResults = await call("GET", "/api/public/results", undefined, { auth: false });
-check("resultado sem bloco de pódio", publicResults.data.podiums === undefined, Object.keys(publicResults.data));
+check("resultado com pódio ao vivo", ["mode", "standings", "matches", "podiumMode", "podiums"].every((key) => key in publicResults.data), Object.keys(publicResults.data));
 const champion = publicResults.data.standings.find((row) => row.campus === podiumTeams[0]);
 check("medalha de ouro pelo placar", champion && champion.gold >= 1, champion);
 check("quadro não editável à mão: 409", (await call("PUT", "/api/admin/standings/" + campusByTeam.get(podiumTeams[0]), { gold: 1, silver: 0, bronze: 2 })).status === 409);
+
+// Pódio: automático usa o placar; o pódio manual da prova manda no site mesmo
+// sem jogo nenhum decidido, e voltar ao automático devolve o placar.
+const podiumSport = "Pódio " + Date.now();
+const podiumAuto = await call("GET", "/api/admin/podiums");
+check("admin: pódio", podiumAuto.status === 200 && ["auto", "manual"].includes(podiumAuto.data.mode) && Array.isArray(podiumAuto.data.rows), podiumAuto);
+const podiumCulture = await call("PUT", "/api/admin/podiums", { sport: podiumSport, position: 1, campus: podiumTeams[0] });
+check("pódio manual salvo", podiumCulture.status === 200 && podiumCulture.data.rows.some((row) => row.sport === podiumSport && row.source === "manual"), podiumCulture);
+const podiumPublic = await call("GET", "/api/public/results", undefined, { auth: false });
+check("pódio manual no site", podiumPublic.data.podiums.some((item) => item.sport === podiumSport && item.places[0].campus === podiumTeams[0] && item.source === "manual"), podiumPublic.data.podiums);
+check("pódio inválido: 400", (await call("PUT", "/api/admin/podiums", { sport: podiumSport, position: 9, campus: podiumTeams[0] })).status === 400);
+check("pódio de delegação inexistente: 404", (await call("PUT", "/api/admin/podiums", { sport: podiumSport, position: 2, campus: "Campus Fantasma" })).status === 404);
+const podiumCleared = await call("DELETE", "/api/admin/podiums", { scope: "sport", sport: podiumSport });
+check("pódio manual removido", podiumCleared.status === 200 && !podiumCleared.data.rows.some((row) => row.sport === podiumSport && row.filled), podiumCleared);
 
 const resultsAdmin = await call("GET", "/api/admin/results");
 check("admin: results", resultsAdmin.status === 200 && Array.isArray(resultsAdmin.data.standings) && resultsAdmin.data.standings.some((row) => row.campus === podiumTeams[0] && row.gold >= 1), resultsAdmin.data?.standings);

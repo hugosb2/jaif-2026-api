@@ -48,7 +48,8 @@ try {
   console.log("[snapshot] " + matches.length + " partida(s) de " + (api || "banco local"));
   console.log("[snapshot] placares: " + scored.length);
   for (const match of scored) {
-    console.log("  " + match.day + " " + match.time + " " + match.sport + ": " + match.teamA + " " + match.scoreA + "x" + match.scoreB + " " + match.teamB + " [" + match.status + "]");
+    const placar = match.woA || match.woB ? "WO" : match.scoreA + "x" + match.scoreB;
+    console.log("  " + match.day + " " + match.time + " " + match.sport + ": " + match.teamA + " " + placar + " " + match.teamB + " [" + match.status + "]");
   }
   console.log("[snapshot] gravado em " + file.pathname);
 } catch (error) {

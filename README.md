@@ -16,6 +16,20 @@ placares e os nomes das equipes que subiram ao pódio.
 - Cada colocação vale ouro (1º), prata (2º) e bronze (3º) no quadro de medalhas.
 - Modalidades que o placar não decide (xadrez) e provas com empate registrado continuam
   usando o pódio informado pela organização.
+- WO: a equipe que não se apresentou perde a partida. Com WO nas duas equipes (WO duplo)
+  ninguém vence — as duas contam derrota — e a prova não distribui medalha naquele momento.
+
+## Pódio manual ou automático
+
+Em **Resultados → Pódio** o painel escolhe a origem do pódio (chave `podium.mode`):
+
+- **Automático** (padrão): 1º, 2º e 3º saem do placar. Se o placar não decide a prova
+  (final com WO duplo, empate sem desempate, xadrez), dá para informar à mão **só aquela
+  prova** — o pódio manual da prova substitui o calculado;
+- **Manual**: só vale o pódio digitado; a coluna mostra o que ainda falta informar.
+
+O pódio de cada prova vai ao site em `GET /api/public/results` (`podiums`, `podiumMode`)
+e só aparece lá quando existe resultado (calculado ou informado).
 
 ## Rotas principais
 

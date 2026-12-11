@@ -12,6 +12,8 @@ dist/
 
 # Dados locais do backend (SQLite, legado e testes)
 backend/data/*
+# Backups completos (db:backup): são do servidor, não do repositório
+backend/backups/
 !backend/data/.gitkeep
 backend/data-prodtest/
 

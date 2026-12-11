@@ -17,6 +17,7 @@
     "db:official": "node scripts/sync-official.mjs",
     "db:restore": "node scripts/restore-matches.mjs",
     "db:snapshot": "node scripts/snapshot-matches.mjs",
+    "db:backup": "node scripts/backup-data.mjs",
     "db:studio": "prisma studio",
     "smoke": "node scripts/smoke.mjs",
     "loadtest": "node scripts/loadtest.mjs"

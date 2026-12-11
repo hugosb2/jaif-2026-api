@@ -34,7 +34,7 @@ function matchKey(match) {
 }
 
 function hasScore(match) {
-  return match.scoreA !== null || match.scoreB !== null;
+  return match.scoreA !== null || match.scoreB !== null || match.woA === true || match.woB === true;
 }
 
 // Snapshot do estado real das partidas (data/backups no servidor ou
